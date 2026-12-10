@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import {
-  ArrowRight, Blocks, Check, ChevronDown, Gauge,
-  Globe2, Menu, Search,
+  ArrowRight, BellRing, Blocks, CalendarDays, Check, ChevronDown, Gauge,
+  Globe2, Menu, Search, Users,
   Moon, Sparkles, Star, Sun, X, RefreshCw, MessageCircle,
 } from "lucide-react";
 
@@ -123,6 +123,38 @@ function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: React.
       <h2>{title}</h2>
       {text && <p>{text}</p>}
     </Reveal>
+  );
+}
+
+const careDays = [["SEG", "09"], ["TER", "10"], ["QUA", "11"], ["QUI", "12"], ["SEX", "13"]];
+const careAppointments = [["09:00", ""], ["09:30", "Marina Souza"], ["11:00", "Lucas Almeida"], ["14:30", "Bianca Martins"]];
+const careBenefits = [
+  { icon: CalendarDays, title: "Agenda inteligente", text: "Os atendimentos da semana em uma agenda clara e organizada." },
+  { icon: Users, title: "Gestão de pacientes", text: "A gestão de pacientes pensada para a rotina de profissionais de psicologia." },
+  { icon: BellRing, title: "Lembretes", text: "Lembretes para ajudar a manter a rotina clínica em dia." },
+];
+
+function CareAgenda({ variant = "section" }: { variant?: "section" | "project" }) {
+  return (
+    <div className={`careAgenda careAgenda-${variant}`}>
+      {variant === "section" && (
+        <>
+          <div className="careAgendaHeader"><strong>Apollun Care</strong><span>Demo · dados fictícios</span></div>
+          <div className="careAgendaSubhead"><span>Agenda da semana</span><strong>5 atendimentos</strong></div>
+        </>
+      )}
+      <div className="careAgendaDays">
+        {careDays.map(([day, date]) => <span key={day}>{day}<strong>{date}</strong></span>)}
+      </div>
+      <ul className="careAgendaList">
+        {careAppointments.map(([time, name]) => (
+          <li key={time} className={name ? "" : "careAgendaEmpty"}>
+            <time>{time}</time>
+            {name ? <strong>{name}</strong> : <span aria-hidden="true" />}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -316,6 +348,7 @@ export default function Home() {
     ["Tecnologia que acompanha", "Criamos bases sólidas para que o produto continue rápido, seguro e pronto para evoluir."],
   ];
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Olá! Vim pelo site da Apollun.Dev e quero conversar sobre um projeto.")}`;
+  const careWhatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Olá! Vim pelo site da Apollun.Dev e quero saber mais sobre o Apollun Care.")}`;
 
   return (
     <main>
@@ -367,6 +400,26 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section careSection" id="apollun-care">
+        <div className="container careLayout">
+          <div className="careCopy">
+            <SectionTitle eyebrow="Produto Apollun" title={<>Uma rotina clínica mais simples, clara e <span>organizada.</span></>} text="Conheça o Apollun Care: agenda inteligente, gestão de pacientes e lembretes em uma experiência criada para profissionais de psicologia." />
+            <Reveal delay={.08}>
+              <ul className="careBenefits">
+                {careBenefits.map((benefit) => { const Icon = benefit.icon; return <li key={benefit.title}><span className="careBenefitIcon"><Icon size={19} aria-hidden="true" /></span><div><h3>{benefit.title}</h3><p>{benefit.text}</p></div></li>; })}
+              </ul>
+              <a className="button primary careCta" href={careWhatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_clicked", { source: "apollun_care" })}><MessageCircle size={17} aria-hidden="true" />Conhecer o Apollun Care</a>
+            </Reveal>
+          </div>
+          <Reveal delay={.08}>
+            <figure className="careDemo">
+              <CareAgenda />
+              <figcaption>Agenda ilustrativa com dados fictícios.</figcaption>
+            </figure>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="quickBriefingSection" aria-label="Orçamento rápido">
         <div className="container">
           <QuickBriefingCard onOpenFull={() => { trackConversion("briefing_opened", { source: "quick_card" }); setBriefingOpen(true); }} />
@@ -395,7 +448,7 @@ export default function Home() {
           <SectionTitle eyebrow="Projetos em destaque" title={<>Experiências pensadas para <span>ser lembradas.</span></>} text="Direções de produto que mostram como estratégia, identidade e tecnologia podem trabalhar como uma só coisa." />
           <div className="projectGrid editorialProjects">
             <Reveal className="projectCard projectWide"><div className="projectVisual realProjectVisual nieroProject"><Image src="/showcase/niero-desktop.png" alt="Página inicial do site Srta. Niero" fill sizes="(max-width: 900px) 100vw, 70vw" unoptimized /></div><div className="projectInfo"><div><span>WEBSITE · BRANDING</span><h3>Srta. Niero</h3></div><button type="button" onClick={() => { trackConversion("project_cta_clicked", { project: "Srta. Niero" }); setBriefingOpen(true); }} aria-label="Solicitar um site inspirado no projeto Srta. Niero">Quero um site assim <ArrowRight size={15} /></button></div></Reveal>
-            <Reveal className="projectCard"><div className="projectVisual realProjectVisual apollunProject"><Image src="/showcase/apollun-desktop.png" alt="Página inicial do site Apollun.Dev" fill sizes="(max-width: 900px) 100vw, 70vw" unoptimized /></div><div className="projectInfo"><div><span>WEBSITE · UX/UI · DESENVOLVIMENTO</span><h3>Apollun.Dev</h3></div><button type="button" onClick={() => { trackConversion("project_cta_clicked", { project: "Apollun.Dev" }); setBriefingOpen(true); }} aria-label="Solicitar um site inspirado no projeto Apollun.Dev">Quero um site assim <ArrowRight size={15} /></button></div></Reveal>
+            <Reveal className="projectCard"><div className="projectVisual careProjectVisual"><CareAgenda variant="project" /></div><div className="projectInfo"><div><span>SISTEMA · AGENDA · GESTÃO CLÍNICA</span><h3>Apollun Care</h3></div><button type="button" onClick={() => { trackConversion("project_cta_clicked", { project: "Apollun Care" }); setBriefingOpen(true); }} aria-label="Solicitar um site inspirado no projeto Apollun Care">Quero um site assim <ArrowRight size={15} /></button></div></Reveal>
             <Reveal className="projectCard"><div className="projectVisual realProjectVisual paolaProject"><Image src="/showcase/paola-desktop.png" alt="Página inicial do site da psicóloga Paola Milani" fill sizes="(max-width: 900px) 100vw, 70vw" unoptimized /></div><div className="projectInfo"><div><span>WEBSITE · PSICOLOGIA · UX/UI</span><h3>Paola Milani</h3></div><button type="button" onClick={() => { trackConversion("project_cta_clicked", { project: "Paola Milani" }); setBriefingOpen(true); }} aria-label="Solicitar um site inspirado no projeto Paola Milani">Quero um site assim <ArrowRight size={15} /></button></div></Reveal>
           </div>
         </div>
