@@ -63,46 +63,563 @@ html[data-theme="light"] .legalGrid{background-image:linear-gradient(rgba(15,23,
 @media(max-width:900px){.legalLayout{grid-template-columns:1fr;gap:55px}.legalAside{position:static}.legalAside nav{display:grid;grid-template-columns:1fr 1fr}.legalContactCard{max-width:360px}}
 @media(max-width:700px){.legalNav{height:72px}.legalBack{padding:9px 11px}.legalHero{min-height:460px;padding:125px 0 75px}.legalHero h1{font-size:3.45rem}.legalHero p{font-size:.88rem}.legalContent{padding:75px 0 95px}.legalAside nav{grid-template-columns:1fr}.legalArticle>section{padding-bottom:42px;margin-bottom:42px}.legalArticle p{font-size:.84rem}.legalFooter .container{flex-direction:column}.legalFooter div div{flex-direction:column;gap:10px}}
 
-/* Apollun Care (synced from the live homepage) */
-.careSection{padding:20px 0 110px;background:radial-gradient(circle at 82% 18%,rgba(91,89,255,.1),transparent 34%)}
-.careLayout{display:grid;grid-template-columns:.95fr 1.05fr;gap:80px;align-items:center}
-.careAgenda{border:1px solid var(--line);border-radius:22px;padding:26px;background:linear-gradient(145deg,color-mix(in srgb,var(--card) 90%,#27336a 10%),color-mix(in srgb,var(--bg2) 94%,transparent));box-shadow:0 35px 100px rgba(0,0,0,.24);color:var(--text)}
-.careAgendaHeader{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.careAgendaHeader strong{font-size:1.05rem;letter-spacing:-.03em}
-.careAgendaHeader span{padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.careAgendaSubhead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px 0 18px;color:var(--muted);font-size:.78rem}
-.careAgendaSubhead strong{color:var(--text);font-size:.78rem}
-.careAgendaDays{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px}
-.careAgendaDays span{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.62rem;font-weight:700;letter-spacing:.1em}
-.careAgendaDays span:first-child{border-color:rgba(111,103,255,.52);background:linear-gradient(135deg,rgba(37,99,235,.16),rgba(124,58,237,.14));color:var(--text)}
-.careAgendaDays strong{color:var(--text);font-size:.95rem;letter-spacing:-.02em}
-.careAgendaList{display:grid;gap:9px;margin:0;padding:0;list-style:none}
-.careAgendaList li{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:14px;min-height:48px}
-.careAgendaList time{color:var(--muted);font-family:var(--font-geist-mono),monospace;font-size:.72rem}
-.careAgendaList strong{display:flex;align-items:center;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-left:3px solid #6f67ff;border-radius:11px;background:color-mix(in srgb,var(--card) 72%,transparent);font-size:.8rem;font-weight:650}
-.careAgendaEmpty span{display:block;height:1px;border-top:1px dashed var(--line)}
-.careProjectVisual{padding:26px;background:radial-gradient(circle at 78% 18%,rgba(91,89,255,.22),transparent 34%),#071020}
-.careAgenda-project{height:100%;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,rgba(16,24,39,.94),rgba(11,17,32,.96));color:#fff;box-shadow:0 30px 70px rgba(0,0,0,.28)}
-.careAgenda-project .careAgendaDays span{color:#94a3b8}
-.careAgenda-project .careAgendaDays span:first-child,.careAgenda-project .careAgendaDays strong{color:#fff}
-.careAgenda-project .careAgendaList time{color:#94a3b8}
-.careAgenda-project .careAgendaList strong{background:rgba(255,255,255,.045);color:#fff}
-html[data-theme="light"] .careAgenda{box-shadow:0 20px 55px rgba(31,41,55,.09)}
-html[data-theme="light"] .careAgenda-project{box-shadow:0 30px 70px rgba(0,0,0,.28)}
-@media(max-width:1000px){.careLayout{grid-template-columns:1fr;gap:48px}}
-@media(max-width:700px){.careSection{padding:0 0 80px}.careAgenda{padding:19px;border-radius:18px}.careAgendaDays{gap:5px}.careAgendaDays span{padding:8px 2px;font-size:.56rem}.careAgendaList li{grid-template-columns:44px 1fr;gap:10px}.careProjectVisual{padding:14px}}
+/* Apollun Care — seção e agenda de demonstração */
+.careSection {
+  padding: 20px 0 110px;
+  scroll-margin-top: 90px;
+  background: radial-gradient(circle at 82% 18%, rgba(91, 89, 255, .1), transparent 34%);
+}
 
-/* Apollun Care section improvement */
-.careSection{scroll-margin-top:90px}
-.careBenefits{display:grid;gap:6px;margin:34px 0 30px;padding:0;list-style:none}
-.careBenefits li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
-.careBenefits li:last-child{border-bottom:1px solid var(--line)}
-.careBenefitIcon{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(37,99,235,.14),rgba(124,58,237,.12));color:#8d9bff}
-.careBenefits h3{margin:2px 0 5px;font-size:.98rem;letter-spacing:-.02em}
-.careBenefits p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.65}
-.careCta{color:#fff}
-.careCta:focus-visible{outline:3px solid rgba(141,155,255,.75);outline-offset:3px}
-.careDemo{margin:0}
-.careDemo figcaption{margin-top:14px;color:var(--muted);font-size:.72rem;text-align:center}
-.careAgendaHeader span{white-space:nowrap}
-@media(max-width:700px){.careBenefits{margin-top:26px}.careCta{width:100%}.careAgendaHeader{align-items:flex-start}.careAgendaHeader span{white-space:normal;text-align:center}}
+.careLayout {
+  display: grid;
+  grid-template-columns: .95fr 1.05fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.careLayout > * {
+  min-width: 0;
+}
+
+.careBenefits {
+  display: grid;
+  gap: 6px;
+  margin: 34px 0 30px;
+  padding: 0;
+  list-style: none;
+}
+
+.careBenefits li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.careBenefits li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.careBenefitIcon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, .14), rgba(124, 58, 237, .12));
+  color: #8d9bff;
+}
+
+.careBenefits h3 {
+  margin: 2px 0 5px;
+  font-size: .98rem;
+  letter-spacing: -.02em;
+}
+
+.careBenefits p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.65;
+}
+
+.careCta {
+  color: #fff;
+}
+
+.careCta:focus-visible {
+  outline: 3px solid rgba(141, 155, 255, .75);
+  outline-offset: 3px;
+}
+
+.careDemo {
+  margin: 0;
+}
+
+.careDemo figcaption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: .72rem;
+  text-align: center;
+}
+
+/* Cartão da agenda */
+.careAgenda {
+  --care-accent: #6f67ff;
+  --care-accent-soft: rgba(111, 103, 255, .16);
+  --care-success: #34d399;
+  --care-reminder: #fbbf24;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 26px;
+  background:
+    radial-gradient(circle at 88% -10%, rgba(111, 103, 255, .18), transparent 42%),
+    linear-gradient(145deg, color-mix(in srgb, var(--card) 90%, #27336a 10%), color-mix(in srgb, var(--bg2) 94%, transparent));
+  box-shadow: 0 35px 100px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .05);
+  color: var(--text);
+}
+
+html[data-theme="light"] .careAgenda {
+  --care-success: #047857;
+  --care-reminder: #b45309;
+  box-shadow: 0 20px 55px rgba(31, 41, 55, .09);
+}
+
+.careAgendaHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.careAgendaBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.careAgendaBrand strong {
+  font-size: 1.05rem;
+  letter-spacing: -.03em;
+}
+
+.careAgendaMark {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(91, 80, 235, .35);
+}
+
+.careAgendaDemoBadge {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.careAgendaSubhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 22px 0 16px;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.careAgendaSubhead strong {
+  color: var(--text);
+  font-size: .78rem;
+  white-space: nowrap;
+}
+
+/* Seletor de dias */
+.careAgendaDays {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.careAgendaDay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+  color: var(--muted);
+  font: inherit;
+  transition: border-color .2s, background .2s, color .2s, transform .2s;
+}
+
+button.careAgendaDay {
+  cursor: pointer;
+}
+
+button.careAgendaDay:hover {
+  border-color: rgba(111, 103, 255, .45);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+button.careAgendaDay:focus-visible {
+  outline: 3px solid rgba(141, 155, 255, .8);
+  outline-offset: 2px;
+}
+
+.careAgendaDay.isSelected {
+  border-color: rgba(111, 103, 255, .6);
+  background: linear-gradient(150deg, rgba(37, 99, 235, .2), rgba(124, 58, 237, .18));
+  color: var(--text);
+  box-shadow: 0 10px 24px rgba(59, 55, 180, .22), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+.careAgendaWeekday {
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.careAgendaDay strong {
+  color: var(--text);
+  font-size: 1rem;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+}
+
+.careAgendaDayDots {
+  display: flex;
+  gap: 3px;
+  min-height: 5px;
+  margin-top: 2px;
+}
+
+.careAgendaDayDots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 65%, transparent);
+}
+
+.careAgendaDay.isSelected .careAgendaDayDots i {
+  background: #9d97ff;
+}
+
+.careAgendaDaySummary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 18px 2px 12px;
+  font-size: .8rem;
+}
+
+.careAgendaDaySummary strong {
+  letter-spacing: -.01em;
+}
+
+.careAgendaDaySummary span {
+  color: var(--muted);
+  font-size: .74rem;
+  white-space: nowrap;
+}
+
+/* Timeline de atendimentos */
+.careAgendaList {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: careAgendaIn .35s ease both;
+}
+
+@keyframes careAgendaIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.careAppointment {
+  display: grid;
+  grid-template-columns: 46px 14px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+}
+
+.careAppointment > * {
+  min-width: 0;
+}
+
+.careAppointment time {
+  padding-top: 16px;
+  color: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: .72rem;
+  text-align: right;
+}
+
+.careAppointmentRail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.careAppointmentRail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: -10px;
+  width: 1px;
+  background: linear-gradient(var(--line), var(--line));
+}
+
+.careAppointment:last-child .careAppointmentRail::before {
+  bottom: auto;
+  height: 22px;
+}
+
+.careAppointmentRail i {
+  position: relative;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  margin-top: 19px;
+  border: 2px solid var(--care-accent);
+  border-radius: 999px;
+  background: var(--bg2);
+}
+
+.careAppointment.isOpen .careAppointmentRail i {
+  border-color: color-mix(in srgb, var(--muted) 70%, transparent);
+}
+
+.careAppointmentCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  transition: border-color .2s, transform .2s, background .2s;
+}
+
+.careAppointmentCard:hover {
+  border-color: rgba(111, 103, 255, .4);
+  transform: translateX(2px);
+}
+
+.careAppointmentCard-open {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  border-style: dashed;
+  background: transparent;
+}
+
+.careAppointmentCard-open:hover {
+  transform: none;
+}
+
+.careAppointmentAvatar {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, .85), rgba(124, 58, 237, .85));
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .04em;
+}
+
+.careAppointmentInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.careAppointmentInfo strong {
+  overflow: hidden;
+  font-size: .84rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.careAppointmentMeta {
+  color: var(--muted);
+  font-size: .7rem;
+}
+
+.careAppointmentOpenLabel {
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 650;
+}
+
+.careStatusChip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: .64rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.careStatusChip-confirmed {
+  background: color-mix(in srgb, var(--care-success) 14%, transparent);
+  color: var(--care-success);
+}
+
+.careStatusChip-reminder-sent {
+  background: color-mix(in srgb, var(--care-reminder) 14%, transparent);
+  color: var(--care-reminder);
+}
+
+/* Prévia no card do portfólio: sempre escura, sem interação */
+.careProjectVisual {
+  padding: 26px;
+  background: radial-gradient(circle at 78% 18%, rgba(91, 89, 255, .22), transparent 34%), #071020;
+}
+
+.careAgenda-project {
+  --text: #fff;
+  --muted: #a8b3c7;
+  --line: rgba(255, 255, 255, .1);
+  --card: #101827;
+  --bg: #050816;
+  --bg2: #0b1120;
+  --care-success: #34d399;
+  --care-reminder: #fbbf24;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color-scheme: dark;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .28);
+}
+
+@media (max-width: 1000px) {
+  .careLayout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 700px) {
+  .careSection {
+    padding: 0 0 80px;
+  }
+
+  .careBenefits {
+    margin-top: 26px;
+  }
+
+  .careCta {
+    width: 100%;
+  }
+
+  .careAgenda {
+    padding: 19px;
+    border-radius: 20px;
+  }
+
+  .careAgendaHeader {
+    align-items: flex-start;
+  }
+
+  .careAgendaBrand strong {
+    white-space: nowrap;
+  }
+
+  .careAgendaDemoBadge {
+    padding: 5px 8px;
+    font-size: .56rem;
+    letter-spacing: .08em;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .careAgendaSubhead {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .careAgendaSubhead strong {
+    white-space: normal;
+    text-align: right;
+  }
+
+  .careAgendaDaySummary span {
+    white-space: normal;
+    text-align: right;
+  }
+
+  .careAgendaDays {
+    gap: 5px;
+  }
+
+  .careAgendaDay {
+    padding: 8px 2px 7px;
+    border-radius: 11px;
+  }
+
+  .careAgendaWeekday {
+    font-size: .56rem;
+  }
+
+  .careAppointment {
+    grid-template-columns: 40px 12px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .careAppointmentCard {
+    gap: 7px;
+    padding: 9px 10px;
+  }
+
+  .careAppointmentAvatar {
+    display: none;
+  }
+
+  .careAppointmentInfo strong {
+    font-size: .8rem;
+  }
+
+  .careStatusChip {
+    gap: 3px;
+    padding: 4px 6px;
+    font-size: .58rem;
+  }
+
+  .careProjectVisual {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .careAgendaList {
+    animation: none;
+  }
+
+  .careAgendaDay,
+  .careAppointmentCard {
+    transition: none;
+  }
+
+  button.careAgendaDay:hover,
+  .careAppointmentCard:hover {
+    transform: none;
+  }
+}

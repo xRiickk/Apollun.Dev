@@ -8,6 +8,7 @@ import {
   Globe2, Menu, Search, Users,
   Moon, Sparkles, Star, Sun, X, RefreshCw, MessageCircle,
 } from "lucide-react";
+import { CareAgenda } from "./care-agenda";
 
 const navItems = [
   ["Serviços", "#servicos"], ["Projetos", "#portfolio"],
@@ -126,37 +127,11 @@ function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: React.
   );
 }
 
-const careDays = [["SEG", "09"], ["TER", "10"], ["QUA", "11"], ["QUI", "12"], ["SEX", "13"]];
-const careAppointments = [["09:00", ""], ["09:30", "Marina Souza"], ["11:00", "Lucas Almeida"], ["14:30", "Bianca Martins"]];
 const careBenefits = [
-  { icon: CalendarDays, title: "Agenda inteligente", text: "Os atendimentos da semana em uma agenda clara e organizada." },
-  { icon: Users, title: "Gestão de pacientes", text: "A gestão de pacientes pensada para a rotina de profissionais de psicologia." },
-  { icon: BellRing, title: "Lembretes", text: "Lembretes para ajudar a manter a rotina clínica em dia." },
+  { icon: CalendarDays, title: "Agenda inteligente", text: "Veja os atendimentos da semana com clareza, sem planilhas ou anotações espalhadas." },
+  { icon: Users, title: "Gestão de pacientes", text: "Informações da rotina clínica organizadas em um só lugar, pensadas para profissionais de psicologia." },
+  { icon: BellRing, title: "Lembretes", text: "Avisos que ajudam você e seus pacientes a não perderem o horário." },
 ];
-
-function CareAgenda({ variant = "section" }: { variant?: "section" | "project" }) {
-  return (
-    <div className={`careAgenda careAgenda-${variant}`}>
-      {variant === "section" && (
-        <>
-          <div className="careAgendaHeader"><strong>Apollun Care</strong><span>Demo · dados fictícios</span></div>
-          <div className="careAgendaSubhead"><span>Agenda da semana</span><strong>5 atendimentos</strong></div>
-        </>
-      )}
-      <div className="careAgendaDays">
-        {careDays.map(([day, date]) => <span key={day}>{day}<strong>{date}</strong></span>)}
-      </div>
-      <ul className="careAgendaList">
-        {careAppointments.map(([time, name]) => (
-          <li key={time} className={name ? "" : "careAgendaEmpty"}>
-            <time>{time}</time>
-            {name ? <strong>{name}</strong> : <span aria-hidden="true" />}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 function QuickBriefingCard({ onOpenFull }: { onOpenFull: () => void }) {
   const ready = useRef(false);
