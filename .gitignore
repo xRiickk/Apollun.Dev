@@ -40,3 +40,7 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# imagens WebP geradas no build (scripts/gerar-imagens-webp.mjs)
+/public/apollun-icon-96.webp
+/public/showcase/*.webp
