@@ -622,3 +622,213 @@ button.careAgendaDay:focus-visible {
     transform: none;
   }
 }
+
+/* Apollun Care — página do produto (/apollun-care) */
+.carePage {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
+}
+
+.careHero {
+  position: relative;
+  overflow: hidden;
+  padding: 175px 0 110px;
+}
+
+.careHeroInner {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+}
+
+.careHero h1 {
+  margin: 27px 0 25px;
+  font-size: clamp(3.4rem, 6.5vw, 6.2rem);
+  line-height: .98;
+  letter-spacing: -.068em;
+  font-weight: 780;
+}
+
+.careHero h1 span {
+  background: linear-gradient(105deg, #6ea4ff 10%, #9a78ff 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.careHeroInner > p {
+  max-width: 640px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.careHeroActions {
+  flex-wrap: wrap;
+}
+
+.careDemoSection {
+  padding-top: 30px;
+}
+
+.careFeaturesSection {
+  background: var(--bg2);
+  border-block: 1px solid var(--line);
+}
+
+.careFeatureGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 62px;
+}
+
+.careFeatureCard {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(16, 24, 39, .85), rgba(10, 16, 30, .72));
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+
+.careFeatureCard:hover {
+  transform: translateY(-6px);
+  border-color: rgba(105, 103, 255, .3);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .2);
+}
+
+.careFeatureCard h3 {
+  margin: 30px 0 11px;
+  font-size: 1.1rem;
+  letter-spacing: -.025em;
+}
+
+.careFeatureCard p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.7;
+}
+
+html[data-theme="light"] .careFeatureCard {
+  background: linear-gradient(145deg, #fff, #f5f7fc);
+  box-shadow: 0 14px 45px rgba(31, 41, 55, .055);
+}
+
+.careSteps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 62px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.careSteps li {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .025);
+}
+
+.careSteps .stepNumber {
+  color: #766bff;
+  font-family: var(--font-geist-mono);
+  font-size: .72rem;
+  letter-spacing: .12em;
+}
+
+.careSteps h3 {
+  margin: 22px 0 10px;
+  font-size: 1.08rem;
+  letter-spacing: -.025em;
+}
+
+.careSteps p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.7;
+}
+
+html[data-theme="light"] .careSteps li {
+  background: rgba(255, 255, 255, .66);
+}
+
+.careFaqSection {
+  border-bottom: 1px solid var(--line);
+}
+
+.careFinalCta {
+  min-height: 600px;
+}
+
+.careSectionActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.careWhatsappLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 650;
+  transition: color .2s;
+}
+
+.careWhatsappLink:hover {
+  color: var(--text);
+}
+
+@media (max-width: 1000px) {
+  .careFeatureGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .careSteps {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+  }
+}
+
+@media (max-width: 700px) {
+  .careHero {
+    padding: 140px 0 80px;
+  }
+
+  .careHero h1 {
+    font-size: 3.35rem;
+  }
+
+  .careHeroInner > p {
+    font-size: .95rem;
+  }
+
+  .careHeroActions .button {
+    width: 100%;
+  }
+
+  .careFeatureGrid {
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+  }
+
+  .careSteps {
+    margin-top: 48px;
+  }
+
+  .careSectionActions .button {
+    width: 100%;
+  }
+}
+
+.carePage .button.primary {
+  color: #fff;
+}
