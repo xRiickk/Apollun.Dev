@@ -11,9 +11,9 @@ import {
 import { CareAgenda } from "./care-agenda";
 
 const navItems = [
-  ["Serviços", "#servicos"], ["Projetos", "#portfolio"],
-  ["Processo", "#processo"], ["Planos", "#planos"],
-  ["FAQ", "#faq"],
+  ["Projetos", "#portfolio"], ["Serviços", "#servicos"],
+  ["Apollun Care", "#apollun-care"], ["Processo", "#processo"],
+  ["Planos", "#planos"], ["FAQ", "#faq"],
 ];
 
 const services = [
@@ -358,20 +358,24 @@ export default function Home() {
             <div className="badges">{["Alta Performance", "SEO", "UX/UI", "Responsivo"].map((item) => <span key={item}><Check size={13} />{item}</span>)}</div>
           </motion.div>
         </div>
-        <a className="scrollCue" href="#servicos"><span />Explore</a>
+        <a className="scrollCue" href="#portfolio"><span />Explore</a>
+      </section>
+
+      <section className="section portfolioSection" id="portfolio">
+        <div className="container">
+          <SectionTitle eyebrow="Projetos em destaque" title={<>Experiências pensadas para <span>ser lembradas.</span></>} text="Direções de produto que mostram como estratégia, identidade e tecnologia podem trabalhar como uma só coisa." />
+          <div className="projectGrid editorialProjects">
+            <Reveal className="projectCard projectWide"><div className="projectVisual realProjectVisual nieroProject"><Image src="/showcase/niero-desktop.png" alt="Página inicial do site Srta. Niero" fill sizes="(max-width: 900px) 100vw, 70vw" unoptimized /></div><div className="projectInfo"><div><span>WEBSITE · BRANDING</span><h3>Srta. Niero</h3></div><button type="button" onClick={() => { trackConversion("project_cta_clicked", { project: "Srta. Niero" }); setBriefingOpen(true); }} aria-label="Solicitar um site inspirado no projeto Srta. Niero">Quero um site assim <ArrowRight size={15} /></button></div></Reveal>
+            <Reveal className="projectCard"><div className="projectVisual careProjectVisual"><CareAgenda variant="project" /></div><div className="projectInfo"><div><span>SISTEMA · AGENDA · GESTÃO CLÍNICA</span><h3>Apollun Care</h3></div><button type="button" onClick={() => { trackConversion("project_cta_clicked", { project: "Apollun Care" }); setBriefingOpen(true); }} aria-label="Solicitar um site inspirado no projeto Apollun Care">Quero um site assim <ArrowRight size={15} /></button></div></Reveal>
+            <Reveal className="projectCard"><div className="projectVisual realProjectVisual paolaProject"><Image src="/showcase/paola-desktop.png" alt="Página inicial do site da psicóloga Paola Milani" fill sizes="(max-width: 900px) 100vw, 70vw" unoptimized /></div><div className="projectInfo"><div><span>WEBSITE · PSICOLOGIA · UX/UI</span><h3>Paola Milani</h3></div><button type="button" onClick={() => { trackConversion("project_cta_clicked", { project: "Paola Milani" }); setBriefingOpen(true); }} aria-label="Solicitar um site inspirado no projeto Paola Milani">Quero um site assim <ArrowRight size={15} /></button></div></Reveal>
+          </div>
+        </div>
       </section>
 
       <section className="section" id="servicos">
         <div className="container">
           <SectionTitle eyebrow="O que fazemos" title={<>Tudo o que sua presença digital precisa para <span>crescer.</span></>} text="Da estratégia ao código, entregamos experiências completas e construídas para gerar valor real." />
           <div className="serviceGrid serviceList">{services.map((service, index) => { const Icon = service.icon; return <Reveal className="serviceCard" delay={(index % 3) * .08} key={service.title}><div className="serviceIcon"><Icon size={22} /></div><span className="cardNumber">0{index + 1}</span><h3>{service.title}</h3><p>{service.text}</p><a href="#contato" aria-label={`Saiba mais sobre ${service.title}`}>Explorar <ArrowRight size={14} /></a></Reveal>; })}</div>
-        </div>
-      </section>
-
-      <section className="section processSection" id="processo">
-        <div className="container processLayout">
-          <div className="processIntro"><SectionTitle eyebrow="Nosso processo" title={<>Método para transformar complexidade em <span>clareza.</span></>} text="Um fluxo transparente, colaborativo e preciso — da primeira conversa ao crescimento contínuo." /></div>
-          <div className="timeline">{steps.map(([number, title, text]) => <Reveal className="timelineItem" key={number}><span className="stepNumber">{number}</span><div><h3>{title}</h3><p>{text}</p></div></Reveal>)}</div>
         </div>
       </section>
 
@@ -395,6 +399,13 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section processSection" id="processo">
+        <div className="container processLayout">
+          <div className="processIntro"><SectionTitle eyebrow="Nosso processo" title={<>Método para transformar complexidade em <span>clareza.</span></>} text="Um fluxo transparente, colaborativo e preciso — da primeira conversa ao crescimento contínuo." /></div>
+          <div className="timeline">{steps.map(([number, title, text]) => <Reveal className="timelineItem" key={number}><span className="stepNumber">{number}</span><div><h3>{title}</h3><p>{text}</p></div></Reveal>)}</div>
+        </div>
+      </section>
+
       <section className="quickBriefingSection" aria-label="Orçamento rápido">
         <div className="container">
           <QuickBriefingCard onOpenFull={() => { trackConversion("briefing_opened", { source: "quick_card" }); setBriefingOpen(true); }} />
@@ -415,17 +426,6 @@ export default function Home() {
             <button className={`button ${plan.featured ? "primary" : "secondary"}`} type="button" onClick={() => { trackConversion("plan_cta_clicked", { plan: plan.name }); setBriefingOpen(true); }}>{plan.cta} <ArrowRight size={16} /></button>
           </Reveal>)}</div>
           <div className="pricingHelp"><div><strong>Ainda não sabe qual formato escolher?</strong><span>Conte sua ideia e indicamos o caminho mais adequado, sem compromisso.</span></div><button type="button" onClick={() => setBriefingOpen(true)}>Receber recomendação <ArrowRight size={16} /></button></div>
-        </div>
-      </section>
-
-      <section className="section portfolioSection" id="portfolio">
-        <div className="container">
-          <SectionTitle eyebrow="Projetos em destaque" title={<>Experiências pensadas para <span>ser lembradas.</span></>} text="Direções de produto que mostram como estratégia, identidade e tecnologia podem trabalhar como uma só coisa." />
-          <div className="projectGrid editorialProjects">
-            <Reveal className="projectCard projectWide"><div className="projectVisual realProjectVisual nieroProject"><Image src="/showcase/niero-desktop.png" alt="Página inicial do site Srta. Niero" fill sizes="(max-width: 900px) 100vw, 70vw" unoptimized /></div><div className="projectInfo"><div><span>WEBSITE · BRANDING</span><h3>Srta. Niero</h3></div><button type="button" onClick={() => { trackConversion("project_cta_clicked", { project: "Srta. Niero" }); setBriefingOpen(true); }} aria-label="Solicitar um site inspirado no projeto Srta. Niero">Quero um site assim <ArrowRight size={15} /></button></div></Reveal>
-            <Reveal className="projectCard"><div className="projectVisual careProjectVisual"><CareAgenda variant="project" /></div><div className="projectInfo"><div><span>SISTEMA · AGENDA · GESTÃO CLÍNICA</span><h3>Apollun Care</h3></div><button type="button" onClick={() => { trackConversion("project_cta_clicked", { project: "Apollun Care" }); setBriefingOpen(true); }} aria-label="Solicitar um site inspirado no projeto Apollun Care">Quero um site assim <ArrowRight size={15} /></button></div></Reveal>
-            <Reveal className="projectCard"><div className="projectVisual realProjectVisual paolaProject"><Image src="/showcase/paola-desktop.png" alt="Página inicial do site da psicóloga Paola Milani" fill sizes="(max-width: 900px) 100vw, 70vw" unoptimized /></div><div className="projectInfo"><div><span>WEBSITE · PSICOLOGIA · UX/UI</span><h3>Paola Milani</h3></div><button type="button" onClick={() => { trackConversion("project_cta_clicked", { project: "Paola Milani" }); setBriefingOpen(true); }} aria-label="Solicitar um site inspirado no projeto Paola Milani">Quero um site assim <ArrowRight size={15} /></button></div></Reveal>
-          </div>
         </div>
       </section>
 
