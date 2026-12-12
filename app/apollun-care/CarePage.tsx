@@ -14,20 +14,12 @@ import {
   Wallet,
 } from "lucide-react";
 import { CareAgenda } from "../care-agenda";
+import { trackConversion, whatsappNumber } from "../home/tracking";
 
-const whatsappNumber = "5511940312713";
 const careWhatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   "Olá! Vim pela página do Apollun Care e quero saber como ele pode funcionar na minha rotina.",
 )}`;
 
-function trackConversion(event: string, details: Record<string, string | number> = {}) {
-  if (typeof window === "undefined") return;
-  const payload = { event: `apollun_${event}`, ...details };
-  const trackedWindow = window as Window & { dataLayer?: Array<Record<string, string | number>> };
-  trackedWindow.dataLayer = trackedWindow.dataLayer || [];
-  trackedWindow.dataLayer.push(payload);
-  window.dispatchEvent(new CustomEvent("apollun:conversion", { detail: payload }));
-}
 
 function WhatsappCta({ source, label, className = "button primary" }: { source: string; label: string; className?: string }) {
   return (
