@@ -9,9 +9,11 @@ import {
 } from "lucide-react";
 import { CareAgenda } from "./care-agenda";
 
+// "Apollun Care" aponta para a página do produto (/apollun-care); a seção
+// #apollun-care continua existindo na homepage para links diretos antigos.
 const navItems = [
   ["Projetos", "#portfolio"], ["Serviços", "#servicos"],
-  ["Apollun Care", "#apollun-care"], ["Processo", "#processo"],
+  ["Apollun Care", "/apollun-care"], ["Processo", "#processo"],
   ["Planos", "#planos"], ["FAQ", "#faq"],
 ];
 
@@ -386,7 +388,10 @@ export default function Home() {
               <ul className="careBenefits">
                 {careBenefits.map((benefit) => { const Icon = benefit.icon; return <li key={benefit.title}><span className="careBenefitIcon"><Icon size={19} aria-hidden="true" /></span><div><h3>{benefit.title}</h3><p>{benefit.text}</p></div></li>; })}
               </ul>
-              <a className="button primary careCta" href={careWhatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_clicked", { source: "apollun_care" })}><MessageCircle size={17} aria-hidden="true" />Conhecer o Apollun Care</a>
+              <div className="careSectionActions">
+                <a className="button primary careCta" href="/apollun-care" onClick={() => trackConversion("project_cta_clicked", { project: "Apollun Care", source: "apollun_care_section" })}>Conhecer o Apollun Care<ArrowRight size={17} aria-hidden="true" /></a>
+                <a className="careWhatsappLink" href={careWhatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_clicked", { source: "apollun_care" })}><MessageCircle size={16} aria-hidden="true" />Falar no WhatsApp</a>
+              </div>
             </Reveal>
           </div>
           <Reveal delay={.08}>

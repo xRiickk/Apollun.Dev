@@ -41,7 +41,7 @@ const careWeek: CareDay[] = [
       { id: "seg-0900", startsAt: "09:00", durationMinutes: 50, status: "open" },
       { id: "seg-0930", startsAt: "09:30", durationMinutes: 50, patientName: "Marina Souza", status: "confirmed" },
       { id: "seg-1100", startsAt: "11:00", durationMinutes: 50, patientName: "Lucas Almeida", status: "reminder-sent" },
-      { id: "seg-1430", startsAt: "14:30", durationMinutes: 50, patientName: "Bianca Martins", status: "confirmed" },
+      { id: "seg-1430", startsAt: "14:30", durationMinutes: 50, patientName: "Patrícia Martins", status: "confirmed" },
     ],
   },
   {
