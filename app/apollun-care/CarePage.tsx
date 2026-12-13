@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandIcon } from "../BrandIcon";
 import {
   ArrowRight,
   CalendarDays,
@@ -113,8 +114,7 @@ export function CarePage() {
       <header className="legalHeader">
         <div className="container legalNav">
           <Link className="brand" href="/" aria-label="Apollun.Dev — página inicial">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="brandIcon" src="/apollun-icon-96.webp" alt="" width={40} height={40} fetchPriority="high" decoding="async" />
+            <BrandIcon priority />
             APOLLUN<span>.DEV</span>
           </Link>
           <Link className="legalBack" href="/">

@@ -43,4 +43,9 @@ next-env.d.ts
 
 # imagens WebP geradas no build (scripts/gerar-imagens-webp.mjs)
 /public/apollun-icon-96.webp
+/public/apollun-icon-dark-96.webp
 /public/showcase/*.webp
+
+# PNGs do ícone gerados no build (scripts/gerar-icone.mjs)
+/public/apollun-icon.png
+/public/apollun-icon-dark.png
