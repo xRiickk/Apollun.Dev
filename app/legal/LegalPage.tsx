@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BrandIcon } from "../BrandIcon";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -10,7 +10,7 @@ export function LegalPage({ eyebrow, title, intro, sections }: { eyebrow: string
       <header className="legalHeader">
         <div className="container legalNav">
           <Link className="brand" href="/" aria-label="Voltar à página inicial da Apollun.Dev">
-            <Image className="brandIcon" src="/apollun-icon.png" alt="" width={40} height={40} priority unoptimized />
+            <BrandIcon priority />
             APOLLUN<span>.DEV</span>
           </Link>
           <Link className="legalBack" href="/">Voltar ao site <span aria-hidden="true">→</span></Link>

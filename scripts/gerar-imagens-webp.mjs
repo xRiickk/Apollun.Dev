@@ -20,9 +20,12 @@ for (const name of showcase) {
   }
 }
 
-await sharp(path.join(root, "public/apollun-icon.png"))
-  .resize(96, 96)
-  .webp({ quality: 82, effort: 6 })
-  .toFile(path.join(root, "public/apollun-icon-96.webp"));
+// Ícone da marca: marinho/azul (tema claro + favicon) e creme/azul (dark)
+for (const name of ["apollun-icon", "apollun-icon-dark"]) {
+  await sharp(path.join(root, `public/${name}.png`))
+    .resize(96, 96)
+    .webp({ quality: 82, effort: 6 })
+    .toFile(path.join(root, `public/${name}-96.webp`));
+}
 
 console.log("Imagens WebP geradas em public/.");

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import {
   ArrowRight, Check, ChevronDown, Menu, MessageCircle, Moon, Star, Sun, X,
 } from "lucide-react";
+import { BrandIcon } from "../BrandIcon";
 import { CareAgenda } from "../care-agenda";
 import { careBenefits, faq, navItems, plans, quoteCards, services, steps } from "./data";
 import { trackConversion } from "./tracking";
@@ -13,7 +14,7 @@ export function SiteHeader({ scrolled, menuOpen, setMenuOpen, theme, toggleTheme
   return (
   <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
     <div className="navInner">
-      <a className="brand" href="#inicio" aria-label="Apollun.Dev — início"><img className="brandIcon" src="/apollun-icon-96.webp" alt="" width={40} height={40} fetchPriority="high" decoding="async" />APOLLUN<span>.DEV</span></a>
+      <a className="brand" href="#inicio" aria-label="Apollun.Dev — início"><BrandIcon priority />APOLLUN<span>.DEV</span></a>
       <nav className="navLinks" aria-label="Navegação principal">{navItems.map(([label, href]) => <a href={href} key={href}>{label}</a>)}</nav>
       <div className="navActions">
         <button className="themeToggle" onClick={toggleTheme} aria-label={theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"} title={theme === "dark" ? "Modo claro" : "Modo escuro"}>
@@ -166,6 +167,6 @@ export function FinalCta({ onOpenBriefing }: { onOpenBriefing: () => void }) {
 
 export function SiteFooter({ whatsappUrl }: { whatsappUrl: string }) {
   return (
-  <footer className="footer"><div className="container"><div className="footerTop"><div><a className="brand" href="#inicio"><img className="brandIcon" src="/apollun-icon-96.webp" alt="" width={40} height={40} loading="lazy" decoding="async" />APOLLUN<span>.DEV</span></a><p>Transformando ideias em experiências digitais.</p></div><div className="footerColumn"><strong>Mapa do site</strong>{navItems.map(([label, href]) => <a href={href} key={href}>{label}</a>)}</div><div className="footerColumn"><strong>Conecte-se</strong><a href="https://instagram.com/apollun.dev" target="_blank" rel="noreferrer">Instagram</a><a href="https://linkedin.com/company/apollun-dev" target="_blank" rel="noreferrer">LinkedIn</a><a href={whatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_clicked", { source: "footer" })}>WhatsApp</a></div><div className="footerColumn"><strong>Contato</strong><a href={whatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_clicked", { source: "footer_contact" })}>+55 11 94031-2713</a><span>São Bernardo do Campo · SP</span><span>Brasil · Atendimento digital</span></div></div><div className="footerBottom"><span>© {new Date().getFullYear()} Apollun.Dev</span><div><a href="/politica-de-privacidade">Política de Privacidade</a><a href="/termos-de-uso">Termos de Uso</a></div><span>Design & código com precisão.</span></div></div></footer>
+  <footer className="footer"><div className="container"><div className="footerTop"><div><a className="brand" href="#inicio"><BrandIcon />APOLLUN<span>.DEV</span></a><p>Transformando ideias em experiências digitais.</p></div><div className="footerColumn"><strong>Mapa do site</strong>{navItems.map(([label, href]) => <a href={href} key={href}>{label}</a>)}</div><div className="footerColumn"><strong>Conecte-se</strong><a href="https://instagram.com/apollun.dev" target="_blank" rel="noreferrer">Instagram</a><a href="https://linkedin.com/company/apollun-dev" target="_blank" rel="noreferrer">LinkedIn</a><a href={whatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_clicked", { source: "footer" })}>WhatsApp</a></div><div className="footerColumn"><strong>Contato</strong><a href={whatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_clicked", { source: "footer_contact" })}>+55 11 94031-2713</a><span>São Bernardo do Campo · SP</span><span>Brasil · Atendimento digital</span></div></div><div className="footerBottom"><span>© {new Date().getFullYear()} Apollun.Dev</span><div><a href="/politica-de-privacidade">Política de Privacidade</a><a href="/termos-de-uso">Termos de Uso</a></div><span>Design & código com precisão.</span></div></div></footer>
   );
 }

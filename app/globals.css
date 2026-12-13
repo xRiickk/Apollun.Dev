@@ -91,13 +91,26 @@ button {
   margin-right: 10px;
   object-fit: contain;
   background: transparent;
-  filter: sepia(.55) saturate(1.35) hue-rotate(-18deg) drop-shadow(0 6px 12px rgba(201,143,71,.22));
+  filter: drop-shadow(0 6px 12px rgba(30,79,130,.25));
   transition: transform .25s ease,filter .25s ease
+}
+
+/* Ícone da marca troca com o tema (padrão dark; claro via data-theme) */
+.brandIconLight {
+  display: none
+}
+
+html[data-theme="light"] .brandIconLight {
+  display: block
+}
+
+html[data-theme="light"] .brandIconDark {
+  display: none
 }
 
 .brand:hover .brandIcon {
   transform: scale(1.06) rotate(-2deg);
-  filter: drop-shadow(0 8px 16px rgba(210,160,99,.34))
+  filter: drop-shadow(0 8px 16px rgba(30,79,130,.4))
 }
 
 .navbar {
@@ -3173,7 +3186,7 @@ html[data-theme="light"] .brand>span:last-child {
 }
 
 html[data-theme="light"] .brandIcon {
-  filter: sepia(.55) saturate(1.35) hue-rotate(-18deg) drop-shadow(0 1px 1px rgba(26,39,53,.42)) drop-shadow(0 5px 10px rgba(201,143,71,.15))
+  filter: drop-shadow(0 5px 10px rgba(30,79,130,.18))
 }
 
 @media(max-width:1000px) {
