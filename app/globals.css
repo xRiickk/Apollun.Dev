@@ -1,13 +1,14 @@
 @import "tailwindcss";
 :root {
-  --bg: #050816;
-  --bg2: #0b1120;
-  --card: #101827;
-  --line: rgba(255,255,255,.08);
-  --text: #fff;
-  --muted: #94a3b8;
-  --blue: #2563eb;
-  --purple: #7c3aed;
+  --bg: #142638;
+  --bg2: #1b3045;
+  --card: #22394f;
+  --line: rgba(222,214,203,.14);
+  --text: #fffaf0;
+  --muted: #d2c7b4;
+  --blue: #d8ad72;
+  --purple: #bd8f57;
+  --accent-text: #142638;
   color-scheme: dark;
 }
 
@@ -38,8 +39,8 @@ button {
 }
 
 ::selection {
-  background: #6545e8;
-  color: #fff
+  background: #cfb59c;
+  color: #1d2a3a
 }
 
 .container {
@@ -56,7 +57,7 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #b3c0d5;
+  color: #d3c7b5;
   text-transform: uppercase;
   letter-spacing: .14em;
   font-size: .68rem;
@@ -68,8 +69,8 @@ button {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #5c7cff;
-  box-shadow: 0 0 16px #5c7cff
+  background: #dab281;
+  box-shadow: 0 0 16px #dab281
 }
 
 .brand {
@@ -81,7 +82,7 @@ button {
 }
 
 .brand>span:last-child {
-  color: #7890ff
+  color: #ddb788
 }
 
 .brandIcon {
@@ -90,13 +91,13 @@ button {
   margin-right: 10px;
   object-fit: contain;
   background: transparent;
-  filter: drop-shadow(0 6px 12px rgba(37,99,235,.22));
+  filter: sepia(.55) saturate(1.35) hue-rotate(-18deg) drop-shadow(0 6px 12px rgba(201,143,71,.22));
   transition: transform .25s ease,filter .25s ease
 }
 
 .brand:hover .brandIcon {
   transform: scale(1.06) rotate(-2deg);
-  filter: drop-shadow(0 8px 16px rgba(87,74,235,.34))
+  filter: drop-shadow(0 8px 16px rgba(210,160,99,.34))
 }
 
 .navbar {
@@ -130,7 +131,7 @@ button {
   height: 62px;
   width: min(1120px,calc(100% - 48px));
   padding: 0 14px 0 18px;
-  background: rgba(7,11,26,.78);
+  background: rgba(16,24,33,.78);
   border-color: rgba(255,255,255,.1);
   box-shadow: 0 18px 50px rgba(0,0,0,.28);
   backdrop-filter: blur(20px) saturate(140%)
@@ -152,7 +153,7 @@ button {
   position: relative;
   padding: 9px 15px;
   border-radius: 9px;
-  color: #d5deec;
+  color: #ece4d5;
   font-weight: 620;
   letter-spacing: -.01em;
   transition: color .22s,background .22s,transform .22s,box-shadow .22s
@@ -165,15 +166,15 @@ button {
   right: 50%;
   bottom: 4px;
   height: 1px;
-  background: linear-gradient(90deg,#5b8cff,#9a6dff);
+  background: linear-gradient(90deg,#dab280,#ddb788);
   transition: left .25s,right .25s
 }
 
 .navLinks a:hover {
   color: #fff;
-  background: linear-gradient(135deg,rgba(37,99,235,.2),rgba(124,58,237,.18));
+  background: linear-gradient(135deg,rgba(201,143,71,.2),rgba(207,153,88,.18));
   transform: translateY(-1px);
-  box-shadow: 0 5px 18px rgba(39,56,160,.12)
+  box-shadow: 0 5px 18px rgba(143,104,56,.12)
 }
 
 .navLinks a:hover:after {
@@ -194,7 +195,7 @@ button {
   border-radius: 10px;
   border: 1px solid rgba(255,255,255,.1);
   background: rgba(255,255,255,.045);
-  color: #c7d2e5;
+  color: #e3d9c9;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -205,7 +206,7 @@ button {
   transform: rotate(8deg) scale(1.05);
   color: #fff;
   background: rgba(255,255,255,.09);
-  border-color: rgba(134,124,255,.35)
+  border-color: rgba(221,183,136,.35)
 }
 
 .themeToggle span {
@@ -217,7 +218,7 @@ button {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #94a3b8;
+  color: #b6a996;
   font-size: .66rem;
   white-space: nowrap
 }
@@ -234,19 +235,20 @@ button {
   display: flex;
   align-items: center;
   gap: 9px;
-  border: 1px solid rgba(127,147,255,.25);
-  background: linear-gradient(135deg,rgba(37,99,235,.95),rgba(124,58,237,.95));
+  border: 1px solid rgba(221,183,136,.25);
+  background: linear-gradient(135deg,var(--blue),var(--purple));
+  color: var(--accent-text);
   padding: 11px 17px;
   border-radius: 10px;
   font-size: .76rem;
   font-weight: 650;
-  box-shadow: 0 8px 30px rgba(37,99,235,.18);
+  box-shadow: 0 8px 30px rgba(20,38,56,.18);
   transition: transform .2s,box-shadow .2s
 }
 
 .navCta:hover {
   transform: scale(1.03);
-  box-shadow: 0 12px 35px rgba(79,70,229,.3)
+  box-shadow: 0 12px 35px rgba(20,38,56,.3)
 }
 
 .menuButton {
@@ -263,7 +265,7 @@ button {
   gap: 10px;
   border: 0;
   background: transparent;
-  color: #aab5c7;
+  color: #c6bbab;
   padding: 10px;
   text-align: left;
   font-size: .8rem;
@@ -333,7 +335,7 @@ button {
 }
 
 .heroCopy h1 span,.sectionTitle h2 span,.testimonialLayout h2 span {
-  background: linear-gradient(105deg,#6ea4ff 10%,#9a78ff 70%);
+  background: linear-gradient(105deg,#ddb788 10%,#ddb788 70%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent
@@ -373,17 +375,18 @@ button {
 
 .button.primary {
   background: linear-gradient(110deg,var(--blue),var(--purple));
-  box-shadow: 0 12px 38px rgba(59,73,230,.23)
+  color: var(--accent-text);
+  box-shadow: 0 12px 38px rgba(20,38,56,.23)
 }
 
 .button.primary:hover {
-  box-shadow: 0 16px 42px rgba(79,70,229,.36)
+  box-shadow: 0 16px 42px rgba(20,38,56,.32)
 }
 
 .button.secondary {
   background: rgba(255,255,255,.035);
   border-color: var(--line);
-  color: #cbd5e1
+  color: #e0d8cc
 }
 
 .button.secondary:hover {
@@ -400,7 +403,7 @@ button {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #9aa8bd;
+  color: #bbaf9c;
   border: 1px solid var(--line);
   background: rgba(255,255,255,.025);
   border-radius: 30px;
@@ -409,7 +412,7 @@ button {
 }
 
 .badges svg {
-  color: #8e7dff
+  color: #ddb788
 }
 
 .scrollCue {
@@ -422,7 +425,7 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  color: #64748b;
+  color: #6b7684;
   text-transform: uppercase;
   letter-spacing: .15em;
   font-size: .56rem
@@ -431,7 +434,7 @@ button {
 .scrollCue span {
   width: 1px;
   height: 25px;
-  background: linear-gradient(#64748b,transparent)
+  background: linear-gradient(#6b7684,transparent)
 }
 
 .devices {
@@ -446,7 +449,7 @@ button {
   height: 430px;
   left: 10%;
   top: 5%;
-  background: radial-gradient(circle,rgba(93,68,255,.24),transparent 67%);
+  background: radial-gradient(circle,rgba(213,167,110,.24),transparent 67%);
   filter: blur(24px)
 }
 
@@ -463,7 +466,7 @@ button {
 .laptopScreen {
   height: 296px;
   padding: 8px;
-  background: linear-gradient(145deg,#39435a,#080c16);
+  background: linear-gradient(145deg,#3f4854,#0f161e);
   border-radius: 17px 17px 7px 7px;
   box-shadow: 0 35px 70px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.18)
 }
@@ -472,17 +475,17 @@ button {
   width: 570px;
   height: 13px;
   margin-left: -25px;
-  background: linear-gradient(#687287,#202838);
+  background: linear-gradient(#6e7681,#27394f);
   clip-path: polygon(5% 0,95% 0,100% 70%,92% 100%,8% 100%,0 70%);
   border-radius: 2px
 }
 
 .mockScreen {
-  --screen-bg: #f5f8ff;
-  --screen-text: #14213d;
-  --screen-accent: #2868e8;
-  --screen-accent2: #7c3aed;
-  --screen-soft: #dfe9ff;
+  --screen-bg: #fcfbf8;
+  --screen-text: #243549;
+  --screen-accent: #c98f47;
+  --screen-accent2: #cf9958;
+  --screen-soft: #f5f1e9;
   height: 100%;
   background: var(--screen-bg);
   color: var(--screen-text);
@@ -501,11 +504,11 @@ button {
 }
 
 .showcase-commerce {
-  --screen-bg: #100d20;
-  --screen-text: #f8f7ff;
-  --screen-accent: #7c3aed;
-  --screen-accent2: #2563eb;
-  --screen-soft: #29223f
+  --screen-bg: #151f2b;
+  --screen-text: #fdfbf9;
+  --screen-accent: #cf9958;
+  --screen-accent2: #c98f47;
+  --screen-soft: #283c52
 }
 
 .mockNav {
@@ -597,7 +600,7 @@ button {
 }
 
 .showcase-commerce .showcaseDashboard {
-  background: #17132b
+  background: #1c2a39
 }
 
 .showcasePreview {
@@ -656,7 +659,7 @@ button {
   left: -4px;
   top: 236px;
   padding: 6px;
-  background: linear-gradient(145deg,#737d91,#111827);
+  background: linear-gradient(145deg,#79818b,#1a2634);
   border-radius: 15px;
   box-shadow: 0 25px 55px rgba(0,0,0,.52);
   transform: rotateY(10deg) rotateZ(-3deg)
@@ -731,7 +734,7 @@ button {
   right: -2px;
   bottom: 63px;
   padding: 5px;
-  background: linear-gradient(145deg,#667085,#0c111c);
+  background: linear-gradient(145deg,#6c747f,#131c27);
   border-radius: 23px;
   box-shadow: 0 25px 55px rgba(0,0,0,.58);
   transform: rotateY(-10deg) rotateZ(4deg)
@@ -748,7 +751,7 @@ button {
   width: 40px;
   height: 8px;
   border-radius: 0 0 8px 8px;
-  background: #151b28;
+  background: #1c2938;
   top: 5px;
   left: 41px
 }
@@ -805,16 +808,16 @@ button {
   gap: 7px;
   padding: 9px 11px;
   border: 1px solid rgba(255,255,255,.13);
-  background: rgba(13,19,36,.82);
+  background: rgba(23,34,46,.82);
   backdrop-filter: blur(14px);
   border-radius: 9px;
-  color: #e5ebf5;
+  color: #f4efe6;
   font-size: .62rem;
   box-shadow: 0 12px 35px rgba(0,0,0,.25)
 }
 
 .floatTag svg {
-  color: #8e83ff
+  color: #ddb788
 }
 
 .tagPerformance {
@@ -863,29 +866,29 @@ button {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #536078
+  background: #5a6471
 }
 
 .showcaseControls button.active {
-  background: linear-gradient(135deg,rgba(37,99,235,.22),rgba(124,58,237,.2));
+  background: linear-gradient(135deg,rgba(201,143,71,.22),rgba(207,153,88,.2));
   color: var(--text)
 }
 
 .showcaseControls button.active span {
-  background: #8277ff;
-  box-shadow: 0 0 10px #6f66ff
+  background: #ddb788;
+  box-shadow: 0 0 10px #ddb788
 }
 
 .clientSection {
   padding: 54px 0 72px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: radial-gradient(circle at 50% 0,rgba(74,74,210,.08),transparent 42%),rgba(11,17,32,.45)
+  background: radial-gradient(circle at 50% 0,rgba(191,147,93,.08),transparent 42%),rgba(20,30,41,.45)
 }
 
 .clientLabel {
   text-align: center;
-  color: #738198;
+  color: #7a8491;
   font-size: .68rem;
   text-transform: uppercase;
   letter-spacing: .15em;
@@ -908,7 +911,7 @@ button {
   display: flex;
   align-items: center;
   gap: 13px;
-  color: #9aa8bc;
+  color: #baae9c;
   background: linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
   box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
   cursor: pointer;
@@ -938,9 +941,9 @@ button {
 
 .clientCard:hover {
   transform: translateY(-4px);
-  border-color: rgba(117,108,255,.38);
+  border-color: rgba(221,183,136,.38);
   color: #fff;
-  background: linear-gradient(145deg,rgba(58,71,150,.14),rgba(84,51,161,.08));
+  background: linear-gradient(145deg,rgba(75,100,133,.14),rgba(146,110,66,.08));
   box-shadow: 0 16px 38px rgba(0,0,0,.16)
 }
 
@@ -955,17 +958,17 @@ button {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: #8d8dff;
-  background: linear-gradient(145deg,rgba(37,99,235,.16),rgba(124,58,237,.15));
-  border: 1px solid rgba(126,118,255,.2);
-  box-shadow: 0 7px 22px rgba(70,65,200,.1);
+  color: #ddb788;
+  background: linear-gradient(145deg,rgba(201,143,71,.16),rgba(207,153,88,.15));
+  border: 1px solid rgba(221,183,136,.2);
+  box-shadow: 0 7px 22px rgba(181,137,84,.1);
   transition: transform .28s,color .28s,box-shadow .28s
 }
 
 .clientCard:hover .clientIcon {
   transform: translateY(-2px) rotate(-3deg);
-  color: #b3adff;
-  box-shadow: 0 9px 26px rgba(83,72,220,.22)
+  color: #ddb788;
+  box-shadow: 0 9px 26px rgba(199,151,93,.22)
 }
 
 .clientCard strong {
@@ -976,7 +979,7 @@ button {
 
 .clientArrow {
   margin-left: auto;
-  color: #59677d;
+  color: #606a76;
   opacity: 0;
   transform: translateX(-6px);
   transition: opacity .25s,transform .25s,color .25s
@@ -985,7 +988,7 @@ button {
 .clientCard:hover .clientArrow {
   opacity: 1;
   transform: none;
-  color: #9c92ff
+  color: #ddb788
 }
 
 .sectionTitle {
@@ -1019,7 +1022,7 @@ button {
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: linear-gradient(145deg,rgba(16,24,39,.85),rgba(10,16,30,.72));
+  background: linear-gradient(145deg,rgba(25,37,51,.85),rgba(19,28,39,.72));
   overflow: hidden;
   transition: transform .3s,border-color .3s,box-shadow .3s
 }
@@ -1040,7 +1043,7 @@ button {
 
 .serviceCard:hover {
   transform: translateY(-6px);
-  border-color: rgba(105,103,255,.3);
+  border-color: rgba(221,183,136,.3);
   box-shadow: 0 22px 60px rgba(0,0,0,.2)
 }
 
@@ -1054,16 +1057,16 @@ button {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  color: #8a8cff;
-  background: linear-gradient(145deg,rgba(37,99,235,.14),rgba(124,58,237,.14));
-  border: 1px solid rgba(116,105,255,.18)
+  color: #ddb788;
+  background: linear-gradient(145deg,rgba(201,143,71,.14),rgba(207,153,88,.14));
+  border: 1px solid rgba(221,183,136,.18)
 }
 
 .cardNumber {
   position: absolute;
   right: 25px;
   top: 28px;
-  color: #37445d;
+  color: #3e4856;
   font-family: var(--font-geist-mono);
   font-size: .67rem
 }
@@ -1085,14 +1088,14 @@ button {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #8fa0ba;
+  color: #b8a891;
   font-size: .69rem;
   margin-top: 27px;
   transition: color .2s,gap .2s
 }
 
 .serviceCard:hover a {
-  color: #a395ff;
+  color: #ddb788;
   gap: 11px
 }
 
@@ -1129,12 +1132,12 @@ button {
 
 .differenceCard:hover {
   transform: translateY(-4px);
-  background: rgba(58,67,140,.08);
-  border-color: rgba(106,98,240,.28)
+  background: rgba(74,96,124,.08);
+  border-color: rgba(216,174,122,.28)
 }
 
 .differenceCard svg {
-  color: #7b86ff
+  color: #ddb788
 }
 
 .differenceCard span {
@@ -1146,7 +1149,7 @@ button {
   position: absolute;
   right: 15px;
   top: 14px;
-  color: #37445b;
+  color: #3e4854;
   font-style: normal;
   font-family: var(--font-geist-mono);
   font-size: .56rem
@@ -1175,7 +1178,7 @@ button {
   top: 22px;
   bottom: 22px;
   width: 1px;
-  background: linear-gradient(#4a54d4,#442b84,transparent)
+  background: linear-gradient(#c1945d,#795b36,transparent)
 }
 
 .timelineItem {
@@ -1192,10 +1195,10 @@ button {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid rgba(114,108,255,.3);
+  border: 1px solid rgba(221,183,136,.3);
   background: var(--bg);
   box-shadow: 0 0 0 7px var(--bg);
-  color: #9d95ff;
+  color: #ddb788;
   font-family: var(--font-geist-mono);
   font-size: .65rem;
   z-index: 2
@@ -1235,7 +1238,7 @@ button {
 
 .projectCard {
   border: 1px solid var(--line);
-  background: #0a101f;
+  background: #131d27;
   border-radius: 17px;
   overflow: hidden;
   transition: transform .35s,border-color .35s,box-shadow .35s
@@ -1243,7 +1246,7 @@ button {
 
 .projectCard:hover {
   transform: translateY(-6px);
-  border-color: rgba(111,101,255,.3);
+  border-color: rgba(220,182,136,.3);
   box-shadow: 0 24px 70px rgba(0,0,0,.28)
 }
 
@@ -1258,7 +1261,7 @@ button {
 }
 
 .visualHealth {
-  background: radial-gradient(circle at 65% 45%,rgba(83,105,255,.3),transparent 36%),#dce6ff;
+  background: radial-gradient(circle at 65% 45%,rgba(216,174,122,.3),transparent 36%),#f4efe7;
   padding: 60px 90px
 }
 
@@ -1266,15 +1269,15 @@ button {
   height: 100%;
   background: #fff;
   border-radius: 13px;
-  box-shadow: 0 40px 100px rgba(15,23,42,.24);
+  box-shadow: 0 40px 100px rgba(26,39,53,.24);
   overflow: hidden;
-  color: #10162b;
+  color: #1b2837;
   transform: perspective(1000px) rotateX(1deg)
 }
 
 .browserTop {
   height: 35px;
-  border-bottom: 1px solid #e8edf6;
+  border-bottom: 1px solid #f5f1e9;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1285,7 +1288,7 @@ button {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #d8deea
+  background: #ece4d6
 }
 
 .healthUi {
@@ -1299,7 +1302,7 @@ button {
   font-size: .58rem;
   text-transform: uppercase;
   letter-spacing: .15em;
-  color: #506481
+  color: #596678
 }
 
 .healthUi h3 {
@@ -1310,7 +1313,7 @@ button {
 }
 
 .healthUi button {
-  background: #152040;
+  background: #26384c;
   color: #fff;
   border: 0;
   border-radius: 7px;
@@ -1325,7 +1328,7 @@ button {
   border-radius: 48% 52% 50% 50%;
   right: -35px;
   bottom: -80px;
-  background: radial-gradient(circle at 30% 28%,#8faaff,#3149b8 55%,#172459);
+  background: radial-gradient(circle at 30% 28%,#ddb788,#a57944 55%,#7b5a32);
   box-shadow: inset -25px -30px 50px rgba(0,0,0,.25)
 }
 
@@ -1389,7 +1392,7 @@ button {
 }
 
 .visualCommerce {
-  background: radial-gradient(circle at 75% 28%,rgba(130,81,255,.34),transparent 34%),#111027;
+  background: radial-gradient(circle at 75% 28%,rgba(216,173,120,.34),transparent 34%),#192533;
   padding: 48px
 }
 
@@ -1402,8 +1405,8 @@ button {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 32% 28%,#ad9aff,#5b28d4 48%,#1a0c48 72%);
-  box-shadow: 0 25px 60px rgba(48,20,122,.42)
+  background: radial-gradient(circle at 32% 28%,#ddb788,#bc8440 48%,#25374b 72%);
+  box-shadow: 0 25px 60px rgba(132,91,42,.42)
 }
 
 .commerceOrb svg {
@@ -1421,14 +1424,14 @@ button {
 
 .visualCommerce h3 em {
   font-style: normal;
-  color: #8875ff
+  color: #ddb788
 }
 
 .commercePrice {
   position: absolute;
   left: 48px;
   bottom: 38px;
-  color: #8b96ab;
+  color: #919aa5;
   text-transform: uppercase;
   letter-spacing: .13em;
   font-size: .58rem
@@ -1442,7 +1445,7 @@ button {
 }
 
 .projectInfo span {
-  color: #6e7c94;
+  color: #757f8d;
   font-size: .57rem;
   letter-spacing: .13em
 }
@@ -1459,13 +1462,13 @@ button {
   height: 42px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  color: #8794aa;
+  color: #8e97a3;
   transition: background .2s,color .2s,transform .2s
 }
 
 .projectCard:hover .projectInfo a {
   background: #fff;
-  color: #0b1120;
+  color: #141e29;
   transform: rotate(-10deg)
 }
 
@@ -1487,7 +1490,7 @@ button {
   padding: 32px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: #0c1424;
+  background: #16212d;
   min-height: 610px;
   display: flex;
   flex-direction: column;
@@ -1500,14 +1503,14 @@ button {
   position: absolute;
   inset: 0 0 auto;
   height: 3px;
-  background: linear-gradient(90deg,transparent,rgba(122,113,255,.55),transparent);
+  background: linear-gradient(90deg,transparent,rgba(221,183,136,.55),transparent);
   opacity: 0;
   transition: opacity .35s
 }
 
 .priceCard:hover {
   transform: translateY(-6px);
-  border-color: rgba(113,106,255,.32);
+  border-color: rgba(221,183,136,.32);
   box-shadow: 0 24px 70px rgba(0,0,0,.18)
 }
 
@@ -1516,9 +1519,9 @@ button {
 }
 
 .priceCard.featured {
-  background: linear-gradient(155deg,rgba(38,62,130,.36),#101425 52%);
-  border-color: rgba(113,106,255,.52);
-  box-shadow: 0 0 80px rgba(76,57,190,.13)
+  background: linear-gradient(155deg,rgba(121,90,53,.36),#182432 52%);
+  border-color: rgba(221,183,136,.52);
+  box-shadow: 0 0 80px rgba(171,128,76,.13)
 }
 
 .planTop {
@@ -1531,7 +1534,7 @@ button {
 
 .popularBadge {
   position: static;
-  background: linear-gradient(90deg,#2563eb,#7c3aed);
+  background: linear-gradient(90deg,#c98f47,#cf9958);
   color: #fff;
   border-radius: 20px;
   padding: 7px 11px;
@@ -1543,13 +1546,13 @@ button {
 }
 
 .planLabel {
-  color: #6f7e95;
+  color: #76808e;
   font-size: .58rem;
   letter-spacing: .16em
 }
 
 .planEyebrow {
-  color: #8883ff;
+  color: #ddb788;
   font-size: .66rem;
   font-weight: 650;
   letter-spacing: .03em;
@@ -1574,13 +1577,13 @@ button {
   gap: 5px;
   margin: 18px 0 0;
   padding: 14px 15px;
-  border: 1px solid rgba(125,116,255,.18);
+  border: 1px solid rgba(221,183,136,.18);
   border-radius: 11px;
-  background: rgba(116,105,255,.07)
+  background: rgba(221,183,136,.07)
 }
 
 .planIdeal span {
-  color: #7f8ca1;
+  color: #858f9b;
   font-size: .58rem;
   text-transform: uppercase;
   letter-spacing: .11em
@@ -1606,7 +1609,7 @@ button {
 }
 
 .priceLine span,.priceLine small {
-  color: #65738a;
+  color: #6c7683;
   font-size: .61rem
 }
 
@@ -1621,7 +1624,7 @@ button {
   margin: 0 0 28px;
   display: grid;
   gap: 12px;
-  color: #aab6c8;
+  color: #c6bcab;
   font-size: .73rem
 }
 
@@ -1638,8 +1641,8 @@ button {
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  background: rgba(120,112,255,.11);
-  color: #8881ff
+  background: rgba(221,183,136,.11);
+  color: #ddb788
 }
 
 .priceCard .button {
@@ -1677,7 +1680,7 @@ button {
 .pricingHelp button {
   border: 0;
   background: none;
-  color: #8580ff;
+  color: #ddb788;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1717,15 +1720,15 @@ button {
   height: 42px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: #0d1423;
-  color: #94a3b8;
+  background: #16212d;
+  color: #b6a996;
   cursor: pointer;
   transition: background .2s,color .2s
 }
 
 .sliderControls button:hover {
   background: #fff;
-  color: #0b1120
+  color: #141e29
 }
 
 .quoteWindow {
@@ -1737,7 +1740,7 @@ button {
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 39px;
-  background: radial-gradient(circle at 100% 0,rgba(91,67,231,.14),transparent 35%),#0c1322;
+  background: radial-gradient(circle at 100% 0,rgba(207,155,91,.14),transparent 35%),#15202c;
   display: flex;
   flex-direction: column
 }
@@ -1745,7 +1748,7 @@ button {
 .stars {
   display: flex;
   gap: 4px;
-  color: #7770ff
+  color: #ddb788
 }
 
 .quoteCard blockquote {
@@ -1753,7 +1756,7 @@ button {
   line-height: 1.6;
   letter-spacing: -.02em;
   margin: 45px 0;
-  color: #dce4f1
+  color: #f0e9dd
 }
 
 .quoteMeta {
@@ -1769,7 +1772,7 @@ button {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg,#2563eb,#7c3aed);
+  background: linear-gradient(135deg,#c98f47,#cf9958);
   font-weight: 700
 }
 
@@ -1782,7 +1785,7 @@ button {
 }
 
 .quoteMeta span {
-  color: #6f7d93;
+  color: #76808c;
   font-size: .63rem;
   margin-top: 4px
 }
@@ -1821,13 +1824,13 @@ button {
 }
 
 .faqList summary svg {
-  color: #6e7d93;
+  color: #757f8c;
   transition: transform .3s
 }
 
 .faqList details[open] summary svg {
   transform: rotate(180deg);
-  color: #8c83ff
+  color: #ddb788
 }
 
 .faqList details p {
@@ -1860,7 +1863,7 @@ button {
   min-height: 670px;
   display: flex;
   align-items: center;
-  background: linear-gradient(135deg,#101c4a 0%,#2c1b63 50%,#120d2e 100%);
+  background: linear-gradient(135deg,#283b51 0%,#7a5a33 50%,#1b2837 100%);
   border-block: 1px solid rgba(255,255,255,.12);
   color: #fff
 }
@@ -1880,8 +1883,8 @@ button {
   height: 500px;
   right: -230px;
   top: -220px;
-  border: 1px solid rgba(135,146,255,.3);
-  box-shadow: 0 0 0 70px rgba(112,95,255,.035),0 0 0 140px rgba(112,95,255,.025)
+  border: 1px solid rgba(221,183,136,.3);
+  box-shadow: 0 0 0 70px rgba(219,179,131,.035),0 0 0 140px rgba(219,179,131,.025)
 }
 
 .orbB {
@@ -1889,8 +1892,8 @@ button {
   height: 190px;
   left: -60px;
   bottom: -60px;
-  background: radial-gradient(circle at 35% 30%,rgba(137,168,255,.45),rgba(67,36,165,.2) 60%,transparent 70%);
-  box-shadow: 0 0 100px rgba(60,67,220,.2)
+  background: radial-gradient(circle at 35% 30%,rgba(221,183,136,.45),rgba(147,105,54,.2) 60%,transparent 70%);
+  box-shadow: 0 0 100px rgba(198,146,82,.2)
 }
 
 .finalInner {
@@ -1911,11 +1914,11 @@ button {
 }
 
 .finalInner h2 span {
-  color: #a7b8ff
+  color: #ddb788
 }
 
 .finalInner p {
-  color: #aab5ca;
+  color: #c8bdac;
   max-width: 590px;
   line-height: 1.7;
   margin: 0
@@ -1924,16 +1927,16 @@ button {
 .button.ctaButton {
   height: 58px;
   margin-top: 35px;
-  background: #fff;
-  color: #0b1120;
+  background: linear-gradient(110deg,#d8ad72,#bd8f57);
+  color: #142638;
   padding: 0 26px;
   box-shadow: 0 15px 45px rgba(0,0,0,.25)
 }
 
 .footer {
   padding: 75px 0 28px;
-  background: #03050e;
-  color: #fff
+  background: #1d2a3a;
+  color: #f5efe4
 }
 
 .footerTop {
@@ -1944,7 +1947,7 @@ button {
 }
 
 .footerTop>div:first-child p {
-  color: #66758c;
+  color: #b9c2cc;
   font-size: .75rem;
   max-width: 240px;
   line-height: 1.6;
@@ -1956,11 +1959,11 @@ button {
   flex-direction: column;
   gap: 12px;
   font-size: .7rem;
-  color: #748198
+  color: #aeb9c4
 }
 
 .footerColumn strong {
-  color: #dbe4f1;
+  color: #efe9dc;
   font-size: .69rem;
   margin-bottom: 7px
 }
@@ -1979,7 +1982,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #4f5c71;
+  color: #9aa7b4;
   font-size: .62rem
 }
 
@@ -2013,7 +2016,7 @@ button {
     gap: 8px;
     border: 1px solid var(--line);
     border-radius: 14px;
-    background: rgba(8,12,26,.96);
+    background: rgba(17,25,34,.96);
     backdrop-filter: blur(18px)
   }
 
@@ -2023,7 +2026,7 @@ button {
 
   .mobileNav a {
     padding: 10px;
-    color: #aab5c7;
+    color: #c6bbab;
     font-size: .8rem
   }
 
@@ -2331,12 +2334,15 @@ button {
 }
 
 html[data-theme="light"] {
-  --bg: #f7f9ff;
-  --bg2: #edf2fa;
-  --card: #fff;
-  --line: rgba(15,23,42,.1);
-  --text: #0f172a;
-  --muted: #5d6c82;
+  --bg: #fffdf8;
+  --bg2: #f7f0e4;
+  --card: #ffffff;
+  --line: rgba(16,29,43,.12);
+  --text: #101d2b;
+  --muted: #4c5a68;
+  --blue: #1e4f82;
+  --purple: #173d68;
+  --accent-text: #fffdf8;
   color-scheme: light
 }
 
@@ -2346,62 +2352,62 @@ body {
 
 html[data-theme="light"] .navbar.scrolled .navInner {
   background: rgba(255,255,255,.82);
-  border-color: rgba(15,23,42,.1);
-  box-shadow: 0 18px 50px rgba(31,41,55,.12)
+  border-color: rgba(26,39,53,.1);
+  box-shadow: 0 18px 50px rgba(38,56,77,.12)
 }
 
 html[data-theme="light"] .navLinks {
   background: rgba(255,255,255,.72);
-  border-color: rgba(15,23,42,.1);
+  border-color: rgba(26,39,53,.1);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.8)
 }
 
 html[data-theme="light"] .navLinks a {
-  color: #344258
+  color: #3b4551
 }
 
 html[data-theme="light"] .navLinks a:hover {
-  color: #111827;
-  background: linear-gradient(135deg,rgba(37,99,235,.11),rgba(124,58,237,.1))
+  color: #1a2634;
+  background: linear-gradient(135deg,rgba(201,143,71,.11),rgba(207,153,88,.1))
 }
 
 html[data-theme="light"] .themeToggle {
   background: rgba(255,255,255,.72);
-  border-color: rgba(15,23,42,.11);
-  color: #334155
+  border-color: rgba(26,39,53,.11);
+  color: #39434f
 }
 
 html[data-theme="light"] .themeToggle:hover {
-  color: #111827;
+  color: #1a2634;
   background: #fff
 }
 
 html[data-theme="light"] .menuButton {
-  color: #172033
+  color: #213143
 }
 
 html[data-theme="light"] .mobileNav {
   background: rgba(255,255,255,.96);
-  border-color: rgba(15,23,42,.1);
-  box-shadow: 0 20px 50px rgba(31,41,55,.12)
+  border-color: rgba(26,39,53,.1);
+  box-shadow: 0 20px 50px rgba(38,56,77,.12)
 }
 
 html[data-theme="light"] .mobileNav a,html[data-theme="light"] .mobileThemeToggle {
-  color: #344258
+  color: #3b4551
 }
 
 html[data-theme="light"] .heroGrid {
-  background-image: linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px)
+  background-image: linear-gradient(rgba(26,39,53,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(26,39,53,.045) 1px,transparent 1px)
 }
 
 html[data-theme="light"] .eyebrow {
-  color: #58677d
+  color: #5f6976
 }
 
 html[data-theme="light"] .button.secondary {
   background: rgba(255,255,255,.72);
-  color: #344258;
-  box-shadow: 0 8px 25px rgba(31,41,55,.07)
+  color: #3b4551;
+  box-shadow: 0 8px 25px rgba(38,56,77,.07)
 }
 
 html[data-theme="light"] .button.secondary:hover {
@@ -2410,30 +2416,30 @@ html[data-theme="light"] .button.secondary:hover {
 
 html[data-theme="light"] .badges span {
   background: rgba(255,255,255,.66);
-  color: #5a687d
+  color: #616a76
 }
 
 html[data-theme="light"] .clientSection {
-  background: rgba(227,234,247,.65)
+  background: rgba(247,240,228,.65)
 }
 
 html[data-theme="light"] .clientLabel {
-  color: #6b7890
+  color: #727c89
 }
 
 html[data-theme="light"] .clientGrid div {
   background: rgba(255,255,255,.62);
-  color: #65738a
+  color: #6c7683
 }
 
 html[data-theme="light"] .clientGrid span {
-  background: #e6ebfa;
-  color: #5269d9
+  background: #f6f2ea;
+  color: #c69a65
 }
 
 html[data-theme="light"] .serviceCard {
-  background: linear-gradient(145deg,#fff,#f5f7fc);
-  box-shadow: 0 14px 45px rgba(31,41,55,.055)
+  background: linear-gradient(145deg,#fff,#fbf9f6);
+  box-shadow: 0 14px 45px rgba(38,56,77,.055)
 }
 
 html[data-theme="light"] .differenceCard {
@@ -2450,67 +2456,67 @@ html[data-theme="light"] .timelineItem>div {
 
 html[data-theme="light"] .projectCard {
   background: #fff;
-  box-shadow: 0 16px 50px rgba(31,41,55,.07)
+  box-shadow: 0 16px 50px rgba(38,56,77,.07)
 }
 
 html[data-theme="light"] .projectInfo span {
-  color: #69778d
+  color: #707a86
 }
 
 html[data-theme="light"] .priceCard {
   background: #fff;
-  box-shadow: 0 15px 45px rgba(31,41,55,.06)
+  box-shadow: 0 15px 45px rgba(38,56,77,.06)
 }
 
 html[data-theme="light"] .priceCard:hover {
-  box-shadow: 0 24px 70px rgba(45,55,90,.12)
+  box-shadow: 0 24px 70px rgba(54,66,81,.12)
 }
 
 html[data-theme="light"] .priceCard.featured {
-  background: linear-gradient(155deg,#edf2ff,#fff 55%);
-  box-shadow: 0 18px 65px rgba(76,57,190,.1)
+  background: linear-gradient(155deg,#f9f7f3,#fff 55%);
+  box-shadow: 0 18px 65px rgba(171,128,76,.1)
 }
 
 html[data-theme="light"] .planIdeal {
-  background: #f4f5ff;
-  border-color: rgba(92,78,214,.14)
+  background: #fcfaf7;
+  border-color: rgba(195,151,97,.14)
 }
 
 html[data-theme="light"] .planCheck {
-  background: #ecebff;
-  color: #675df2
+  background: #f9f6f1;
+  color: #d8ac77
 }
 
 html[data-theme="light"] .pricingHelp {
   background: rgba(255,255,255,.62);
-  box-shadow: 0 12px 40px rgba(31,41,55,.04)
+  box-shadow: 0 12px 40px rgba(38,56,77,.04)
 }
 
 html[data-theme="light"] .pricingHelp button:hover {
-  color: #3f37be
+  color: #ab7f4a
 }
 
 html[data-theme="light"] .quoteCard {
-  background: radial-gradient(circle at 100% 0,rgba(91,67,231,.1),transparent 35%),#fff;
-  box-shadow: 0 16px 50px rgba(31,41,55,.06)
+  background: radial-gradient(circle at 100% 0,rgba(207,155,91,.1),transparent 35%),#fff;
+  box-shadow: 0 16px 50px rgba(38,56,77,.06)
 }
 
 html[data-theme="light"] .quoteCard blockquote {
-  color: #263248
+  color: #2c3642
 }
 
 html[data-theme="light"] .sliderControls button {
   background: #fff;
-  color: #56657a
+  color: #5d6773
 }
 
 html[data-theme="light"] .sliderControls button:hover {
-  background: #172033;
+  background: #213143;
   color: #fff
 }
 
 html[data-theme="light"] .faqList summary {
-  color: #263248
+  color: #2c3642
 }
 
 .mockScreen.showcase-capture {
@@ -2528,7 +2534,7 @@ html[data-theme="light"] .faqList summary {
 
 .realProjectVisual {
   padding: 26px;
-  background: #0b1120
+  background: #141e29
 }
 
 .realProjectVisual.nieroProject {
@@ -2536,11 +2542,11 @@ html[data-theme="light"] .faqList summary {
 }
 
 .realProjectVisual.apollunProject {
-  background: radial-gradient(circle at 78% 18%,rgba(91,89,255,.2),transparent 34%),#071020
+  background: radial-gradient(circle at 78% 18%,rgba(218,177,126,.2),transparent 34%),#131c26
 }
 
 .realProjectVisual.paolaProject {
-  background: radial-gradient(circle at 82% 16%,rgba(190,144,202,.28),transparent 34%),linear-gradient(145deg,#f4efe9,#e8ddd8)
+  background: radial-gradient(circle at 82% 16%,rgba(199,178,147,.28),transparent 34%),linear-gradient(145deg,#f4efe9,#e8ddd8)
 }
 
 .realProjectVisual picture {
@@ -2584,7 +2590,7 @@ html[data-theme="light"] .faqList summary {
   align-items: center;
   gap: 8px;
   margin: 0 0 24px;
-  color: #8896ab;
+  color: #8f98a4;
   font-size: .7rem;
   font-weight: 650;
   transition: color .2s,gap .2s
@@ -2605,7 +2611,7 @@ html[data-theme="light"] .faqList summary {
   border: 1px solid var(--line);
   border-radius: 999px;
   background: transparent;
-  color: #8794aa;
+  color: #8e97a3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2634,13 +2640,13 @@ html[data-theme="light"] .faqList summary {
   margin-left: auto;
   border: 0;
   background: transparent;
-  color: #8b88ff;
+  color: #ddb788;
   font: inherit;
   font-size: .62rem;
   font-weight: 650;
   cursor: pointer;
   text-decoration: underline;
-  text-decoration-color: rgba(139,136,255,.35);
+  text-decoration-color: rgba(221,183,136,.35);
   text-underline-offset: 4px
 }
 
@@ -2721,7 +2727,7 @@ html[data-theme="light"] .faqList summary {
   margin-inline: auto;
   border: 1px solid var(--line);
   border-radius: 22px;
-  background: linear-gradient(145deg,color-mix(in srgb,var(--card) 88%,#27336a 12%),color-mix(in srgb,var(--bg2) 93%,transparent));
+  background: linear-gradient(145deg,color-mix(in srgb,var(--card) 88%,#34465d 12%),color-mix(in srgb,var(--bg2) 93%,transparent));
   box-shadow: 0 35px 100px rgba(0,0,0,.28);
   overflow: hidden;
   text-align: left
@@ -2736,7 +2742,7 @@ html[data-theme="light"] .faqList summary {
 }
 
 .quickBriefingHead span {
-  color: #8d8aff;
+  color: #ddb788;
   text-transform: uppercase;
   letter-spacing: .14em;
   font-size: .6rem;
@@ -2815,8 +2821,8 @@ html[data-theme="light"] .faqList summary {
 }
 
 .quickFields input:focus {
-  border-color: rgba(112,105,255,.55);
-  box-shadow: 0 0 0 4px rgba(91,80,235,.1)
+  border-color: rgba(221,183,136,.55);
+  box-shadow: 0 0 0 4px rgba(211,163,104,.1)
 }
 
 .quickChoices>p {
@@ -2858,15 +2864,15 @@ html[data-theme="light"] .faqList summary {
 }
 
 .quickChoices button.selected {
-  border-color: rgba(111,103,255,.52);
-  background: linear-gradient(135deg,rgba(37,99,235,.13),rgba(124,58,237,.12));
+  border-color: rgba(221,183,136,.52);
+  background: linear-gradient(135deg,rgba(201,143,71,.13),rgba(207,153,88,.12));
   color: var(--text)
 }
 
 .quickChoices button.selected>span {
   border-color: transparent;
   background: linear-gradient(135deg,var(--blue),var(--purple));
-  color: #fff
+  color: var(--accent-text)
 }
 
 .quickFooter {
@@ -2901,7 +2907,7 @@ html[data-theme="light"] .faqList summary {
   gap: 10px;
   border: 0;
   background: linear-gradient(110deg,var(--blue),var(--purple));
-  color: #fff
+  color: var(--accent-text)
 }
 
 .quickNext:disabled {
@@ -3007,12 +3013,12 @@ html[data-theme="light"] .faqList summary {
 }
 
 html[data-theme="light"] .quickBriefingCard {
-  background: linear-gradient(145deg,#fff,#f7f8ff);
-  box-shadow: 0 30px 80px rgba(41,52,105,.14)
+  background: linear-gradient(145deg,#fff,#fdfbf9);
+  box-shadow: 0 30px 80px rgba(53,70,93,.14)
 }
 
 html[data-theme="light"] .quickFields input,html[data-theme="light"] .quickChoices button {
-  background: #f8f9fd
+  background: #fcfbf9
 }
 
 html[data-theme="light"] .serviceList .serviceCard:hover,html[data-theme="light"] .editorialProjects .projectCard:hover {
@@ -3143,8 +3149,31 @@ html[data-theme="light"] .serviceList .serviceCard:hover,html[data-theme="light"
 
 }
 
+html[data-theme="light"] .heroCopy h1 span,html[data-theme="light"] .sectionTitle h2 span,html[data-theme="light"] .testimonialLayout h2 span,html[data-theme="light"] .careHero h1 span {
+  background: linear-gradient(105deg,#1e4f82 10%,#173d68 70%);
+  -webkit-background-clip: text;
+  background-clip: text
+}
+
+.finalInner .eyebrow {
+  color: #e8dcc8
+}
+
+html[data-theme="light"] .badges svg,html[data-theme="light"] .clientIcon,html[data-theme="light"] .serviceIcon,html[data-theme="light"] .differenceCard svg,html[data-theme="light"] .planEyebrow,html[data-theme="light"] .pricingHelp button,html[data-theme="light"] .quickBriefingHead span,html[data-theme="light"] .briefingHeader span,html[data-theme="light"] .briefingStepMeta span,html[data-theme="light"] .briefingSummary>span,html[data-theme="light"] .legalArticle a,html[data-theme="light"] .legalContactCard a,html[data-theme="light"] .careBenefitIcon {
+  color: #8a5a33
+}
+
+html[data-theme="light"] .stepNumber {
+  color: #8a5a33;
+  border-color: rgba(154,107,63,.45)
+}
+
+html[data-theme="light"] .brand>span:last-child {
+  color: #8a5a33
+}
+
 html[data-theme="light"] .brandIcon {
-  filter: drop-shadow(0 1px 1px rgba(15,23,42,.42)) drop-shadow(0 5px 10px rgba(37,99,235,.15))
+  filter: sepia(.55) saturate(1.35) hue-rotate(-18deg) drop-shadow(0 1px 1px rgba(26,39,53,.42)) drop-shadow(0 5px 10px rgba(201,143,71,.15))
 }
 
 @media(max-width:1000px) {
@@ -3238,24 +3267,23 @@ html[data-theme="light"] .brandIcon {
 
 html[data-theme="light"] .clientCard {
   background: rgba(255,255,255,.7);
-  color: #58677c;
-  box-shadow: 0 10px 30px rgba(31,41,55,.045)
+  color: #5f6975;
+  box-shadow: 0 10px 30px rgba(38,56,77,.045)
 }
 
 html[data-theme="light"] .clientCard:hover {
   background: #fff;
-  color: #182338;
-  box-shadow: 0 16px 38px rgba(31,41,55,.1)
+  color: #243548;
+  box-shadow: 0 16px 38px rgba(38,56,77,.1)
 }
 
 html[data-theme="light"] .clientIcon {
-  background: linear-gradient(145deg,rgba(37,99,235,.1),rgba(124,58,237,.09));
-  color: #6575e7;
-  border-color: rgba(79,70,229,.12)
+  background: linear-gradient(145deg,rgba(201,143,71,.1),rgba(207,153,88,.09));
+  color: #d5ab77;
+  border-color: rgba(207,155,92,.12)
 }
 
 .navCta {
-  color: #fff;
   cursor: pointer
 }
 
@@ -3267,7 +3295,7 @@ html[data-theme="light"] .clientIcon {
 .mobileBriefingLink {
   border: 0;
   background: linear-gradient(135deg,var(--blue),var(--purple));
-  color: #fff;
+  color: var(--accent-text);
   padding: 12px;
   border-radius: 9px;
   text-align: left;
@@ -3298,7 +3326,7 @@ html[data-theme="light"] .clientIcon {
   padding: 15px;
   display: grid;
   place-items: center;
-  background: rgba(2,5,14,.78);
+  background: rgba(12,17,24,.78);
   backdrop-filter: blur(16px);
   overflow: auto
 }
@@ -3310,7 +3338,7 @@ html[data-theme="light"] .clientIcon {
   flex-direction: column;
   border: 1px solid rgba(255,255,255,.12);
   border-radius: 22px;
-  background: linear-gradient(145deg,color-mix(in srgb,var(--bg2) 96%,#24305a 4%),var(--bg));
+  background: linear-gradient(145deg,color-mix(in srgb,var(--bg2) 96%,#2e3d50 4%),var(--bg));
   color: var(--text);
   box-shadow: 0 35px 100px rgba(0,0,0,.48);
   overflow: hidden
@@ -3333,7 +3361,7 @@ html[data-theme="light"] .clientIcon {
 .briefingHeader span {
   text-transform: uppercase;
   letter-spacing: .14em;
-  color: #848fff;
+  color: #ddb788;
   font-size: .6rem;
   font-weight: 720
 }
@@ -3371,7 +3399,7 @@ html[data-theme="light"] .clientIcon {
   display: block;
   height: 100%;
   background: linear-gradient(90deg,var(--blue),var(--purple));
-  box-shadow: 0 0 14px rgba(99,102,241,.45);
+  box-shadow: 0 0 14px rgba(217,175,123,.45);
   transition: width .35s ease
 }
 
@@ -3394,7 +3422,7 @@ html[data-theme="light"] .clientIcon {
 .briefingStepMeta span {
   text-transform: uppercase;
   letter-spacing: .1em;
-  color: #858eff;
+  color: #ddb788;
   font-weight: 700
 }
 
@@ -3457,9 +3485,9 @@ html[data-theme="light"] .clientIcon {
 }
 
 .briefingFields input:focus,.briefingDetails textarea:focus {
-  border-color: rgba(112,105,255,.55);
+  border-color: rgba(221,183,136,.55);
   background: var(--card);
-  box-shadow: 0 0 0 4px rgba(91,80,235,.1)
+  box-shadow: 0 0 0 4px rgba(211,163,104,.1)
 }
 
 .briefingFields input::placeholder,.briefingDetails textarea::placeholder {
@@ -3489,7 +3517,7 @@ html[data-theme="light"] .clientIcon {
 
 .briefingChoices button:hover,.assetGrid button:hover {
   transform: translateY(-1px);
-  border-color: rgba(114,106,255,.32);
+  border-color: rgba(221,183,136,.32);
   color: var(--text)
 }
 
@@ -3505,15 +3533,15 @@ html[data-theme="light"] .clientIcon {
 }
 
 .briefingChoices button.selected,.assetGrid button.selected {
-  border-color: rgba(111,103,255,.52);
-  background: linear-gradient(135deg,rgba(37,99,235,.13),rgba(124,58,237,.12));
+  border-color: rgba(221,183,136,.52);
+  background: linear-gradient(135deg,rgba(201,143,71,.13),rgba(207,153,88,.12));
   color: var(--text)
 }
 
 .briefingChoices button.selected>span,.assetGrid button.selected>span {
   border-color: transparent;
   background: linear-gradient(135deg,var(--blue),var(--purple));
-  color: #fff
+  color: var(--accent-text)
 }
 
 .briefingDetails textarea {
@@ -3586,8 +3614,8 @@ html[data-theme="light"] .clientIcon {
   gap: 11px;
   border: 0;
   background: linear-gradient(110deg,var(--blue),var(--purple));
-  color: #fff;
-  box-shadow: 0 12px 30px rgba(68,64,220,.23);
+  color: var(--accent-text);
+  box-shadow: 0 12px 30px rgba(198,148,86,.23);
   transition: transform .2s,opacity .2s
 }
 
@@ -3718,9 +3746,9 @@ html[data-theme="light"] .clientIcon {
 }
 
 .briefingInlineField input:focus,.briefingDetails input:focus {
-  border-color: rgba(112,105,255,.55);
+  border-color: rgba(221,183,136,.55);
   background: var(--card);
-  box-shadow: 0 0 0 4px rgba(91,80,235,.1)
+  box-shadow: 0 0 0 4px rgba(211,163,104,.1)
 }
 
 .briefingInlineField input::placeholder,.briefingDetails input::placeholder {
@@ -3767,15 +3795,15 @@ html[data-theme="light"] .clientIcon {
 }
 
 .briefingDeadlineGrid button.selected {
-  border-color: rgba(111,103,255,.52);
-  background: linear-gradient(135deg,rgba(37,99,235,.13),rgba(124,58,237,.12));
+  border-color: rgba(221,183,136,.52);
+  background: linear-gradient(135deg,rgba(201,143,71,.13),rgba(207,153,88,.12));
   color: var(--text)
 }
 
 .briefingDeadlineGrid button.selected>span {
   border-color: transparent;
   background: linear-gradient(135deg,var(--blue),var(--purple));
-  color: #fff
+  color: var(--accent-text)
 }
 
 .briefingDetails label+label {
@@ -3792,7 +3820,7 @@ html[data-theme="light"] .clientIcon {
 
 .briefingSummary>span {
   display: block;
-  color: #8d92ff;
+  color: #ddb788;
   text-transform: uppercase;
   letter-spacing: .11em;
   font-size: .55rem;
@@ -3887,7 +3915,7 @@ html[data-theme="light"] .clientIcon {
   padding: 11px 15px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  color: #cbd5e1;
+  color: #e0d8cc;
   font-size: .74rem;
   font-weight: 650;
   background: rgba(255,255,255,.035);
@@ -3896,7 +3924,7 @@ html[data-theme="light"] .clientIcon {
 
 .legalBack:hover {
   transform: translateY(-2px);
-  border-color: rgba(125,114,255,.35);
+  border-color: rgba(221,183,136,.35);
   background: rgba(255,255,255,.07)
 }
 
@@ -3906,7 +3934,7 @@ html[data-theme="light"] .clientIcon {
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
-  background: radial-gradient(circle at 75% 20%,rgba(86,66,230,.2),transparent 35%)
+  background: radial-gradient(circle at 75% 20%,rgba(207,154,89,.2),transparent 35%)
 }
 
 .legalGrid {
@@ -3939,7 +3967,7 @@ html[data-theme="light"] .clientIcon {
 .legalUpdated {
   display: inline-flex;
   margin-top: 24px;
-  color: #6f7e95;
+  color: #76808e;
   font-family: var(--font-geist-mono);
   font-size: .64rem;
   text-transform: uppercase;
@@ -3966,7 +3994,7 @@ html[data-theme="light"] .clientIcon {
 .legalAside>strong {
   display: block;
   margin-bottom: 18px;
-  color: #aebbd0;
+  color: #cec2b0;
   font-size: .68rem;
   text-transform: uppercase;
   letter-spacing: .13em
@@ -3980,14 +4008,14 @@ html[data-theme="light"] .clientIcon {
 
 .legalAside nav a {
   padding: 9px 0 9px 18px;
-  color: #66758c;
+  color: #6d7785;
   font-size: .69rem;
   line-height: 1.4;
   transition: color .2s
 }
 
 .legalAside nav a:hover {
-  color: #a99fff
+  color: #ddb788
 }
 
 .legalContactCard {
@@ -4002,7 +4030,7 @@ html[data-theme="light"] .clientIcon {
 }
 
 .legalContactCard span {
-  color: #69778c;
+  color: #707985;
   font-size: .61rem;
   text-transform: uppercase;
   letter-spacing: .12em
@@ -4013,7 +4041,7 @@ html[data-theme="light"] .clientIcon {
 }
 
 .legalContactCard a {
-  color: #9287ff;
+  color: #ddb788;
   font-size: .7rem
 }
 
@@ -4031,7 +4059,7 @@ html[data-theme="light"] .clientIcon {
 
 .legalArticle>section>span {
   display: block;
-  color: #766bff;
+  color: #ddb788;
   font-family: var(--font-geist-mono);
   font-size: .65rem;
   margin-bottom: 13px
@@ -4063,16 +4091,16 @@ html[data-theme="light"] .clientIcon {
 }
 
 .legalArticle a {
-  color: #9489ff;
+  color: #ddb788;
   text-decoration: underline;
   text-underline-offset: 3px
 }
 
 .legalFooter {
   padding: 30px 0;
-  background: #03050e;
+  background: #0c1118;
   border-top: 1px solid rgba(255,255,255,.07);
-  color: #66758c;
+  color: #6d7785;
   font-size: .65rem
 }
 
@@ -4096,17 +4124,17 @@ html[data-theme="light"] .clientIcon {
 }
 
 html[data-theme="light"] .legalGrid {
-  background-image: linear-gradient(rgba(15,23,42,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.04) 1px,transparent 1px)
+  background-image: linear-gradient(rgba(26,39,53,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,39,53,.04) 1px,transparent 1px)
 }
 
 html[data-theme="light"] .legalBack {
-  color: #344258;
+  color: #3b4551;
   background: rgba(255,255,255,.72)
 }
 
 html[data-theme="light"] .legalContactCard {
   background: #fff;
-  box-shadow: 0 12px 35px rgba(31,41,55,.05)
+  box-shadow: 0 12px 35px rgba(38,56,77,.05)
 }
 
 @media(max-width:900px) {
@@ -4182,7 +4210,7 @@ html[data-theme="light"] .legalContactCard {
 
 /* Apollun Care — seção e agenda de demonstração */ .careSection {
   padding: 20px 0 110px;
-  background: radial-gradient(circle at 82% 18%, rgba(91, 89, 255, .1), transparent 34%);
+  background: radial-gradient(circle at 82% 18%, rgba(218,177,126,.1), transparent 34%);
 }
 
 .careLayout {
@@ -4224,8 +4252,8 @@ html[data-theme="light"] .legalContactCard {
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, .14), rgba(124, 58, 237, .12));
-  color: #8d9bff;
+  background: linear-gradient(135deg, rgba(201,143,71,.14), rgba(207,153,88,.12));
+  color: #ddb788;
 }
 
 .careBenefits h3 {
@@ -4246,7 +4274,7 @@ html[data-theme="light"] .legalContactCard {
 }
 
 .careCta:focus-visible {
-  outline: 3px solid rgba(141, 155, 255, .75);
+  outline: 3px solid rgba(221,183,136,.75);
   outline-offset: 3px;
 }
 
@@ -4262,15 +4290,15 @@ html[data-theme="light"] .legalContactCard {
 }
 
 /* Cartão da agenda */ .careAgenda {
-  --care-accent: #6f67ff;
-  --care-accent-soft: rgba(111, 103, 255, .16);
+  --care-accent: #ddb788;
+  --care-accent-soft: rgba(221,183,136,.16);
   --care-success: #34d399;
   --care-reminder: #fbbf24;
   position: relative;
   border: 1px solid var(--line);
   border-radius: 24px;
   padding: 26px;
-  background: radial-gradient(circle at 88% -10%, rgba(111, 103, 255, .18), transparent 42%), linear-gradient(145deg, color-mix(in srgb, var(--card) 90%, #27336a 10%), color-mix(in srgb, var(--bg2) 94%, transparent));
+  background: radial-gradient(circle at 88% -10%, rgba(221,183,136,.18), transparent 42%), linear-gradient(145deg, color-mix(in srgb, var(--card) 90%, #34465d 10%), color-mix(in srgb, var(--bg2) 94%, transparent));
   box-shadow: 0 35px 100px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .05);
   color: var(--text);
 }
@@ -4278,7 +4306,7 @@ html[data-theme="light"] .legalContactCard {
 html[data-theme="light"] .careAgenda {
   --care-success: #047857;
   --care-reminder: #b45309;
-  box-shadow: 0 20px 55px rgba(31, 41, 55, .09);
+  box-shadow: 0 20px 55px rgba(38,56,77,.09);
 }
 
 .careAgendaHeader {
@@ -4306,8 +4334,8 @@ html[data-theme="light"] .careAgenda {
   place-items: center;
   border-radius: 10px;
   background: linear-gradient(135deg, var(--blue), var(--purple));
-  color: #fff;
-  box-shadow: 0 8px 20px rgba(91, 80, 235, .35);
+  color: var(--accent-text);
+  box-shadow: 0 8px 20px rgba(211,163,104,.35);
 }
 
 .careAgendaDemoBadge {
@@ -4363,21 +4391,21 @@ button.careAgendaDay {
 }
 
 button.careAgendaDay:hover {
-  border-color: rgba(111, 103, 255, .45);
+  border-color: rgba(221,183,136,.45);
   color: var(--text);
   transform: translateY(-1px);
 }
 
 button.careAgendaDay:focus-visible {
-  outline: 3px solid rgba(141, 155, 255, .8);
+  outline: 3px solid rgba(221,183,136,.8);
   outline-offset: 2px;
 }
 
 .careAgendaDay.isSelected {
-  border-color: rgba(111, 103, 255, .6);
-  background: linear-gradient(150deg, rgba(37, 99, 235, .2), rgba(124, 58, 237, .18));
+  border-color: rgba(221,183,136,.6);
+  background: linear-gradient(150deg, rgba(201,143,71,.2), rgba(207,153,88,.18));
   color: var(--text);
-  box-shadow: 0 10px 24px rgba(59, 55, 180, .22), inset 0 1px 0 rgba(255, 255, 255, .08);
+  box-shadow: 0 10px 24px rgba(162,122,73,.22), inset 0 1px 0 rgba(255, 255, 255, .08);
 }
 
 .careAgendaWeekday {
@@ -4408,7 +4436,7 @@ button.careAgendaDay:focus-visible {
 }
 
 .careAgendaDay.isSelected .careAgendaDayDots i {
-  background: #9d97ff;
+  background: #ddb788;
 }
 
 .careAgendaDaySummary {
@@ -4519,7 +4547,7 @@ button.careAgendaDay:focus-visible {
 }
 
 .careAppointmentCard:hover {
-  border-color: rgba(111, 103, 255, .4);
+  border-color: rgba(221,183,136,.4);
   transform: translateX(2px);
 }
 
@@ -4543,7 +4571,7 @@ button.careAgendaDay:focus-visible {
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, .85), rgba(124, 58, 237, .85));
+  background: linear-gradient(135deg, rgba(201,143,71,.85), rgba(207,153,88,.85));
   color: #fff;
   font-size: .68rem;
   font-weight: 750;
@@ -4601,16 +4629,16 @@ button.careAgendaDay:focus-visible {
 
 /* Prévia no card do portfólio: sempre escura, sem interação */ .careProjectVisual {
   padding: 26px;
-  background: radial-gradient(circle at 78% 18%, rgba(91, 89, 255, .22), transparent 34%), #071020;
+  background: radial-gradient(circle at 78% 18%, rgba(218,177,126,.22), transparent 34%), #131c26;
 }
 
 .careAgenda-project {
   --text: #fff;
-  --muted: #a8b3c7;
+  --muted: #c5baaa;
   --line: rgba(255, 255, 255, .1);
-  --card: #101827;
-  --bg: #050816;
-  --bg2: #0b1120;
+  --card: #192533;
+  --bg: #0e141c;
+  --bg2: #141e29;
   --care-success: #34d399;
   --care-reminder: #fbbf24;
   height: 100%;
@@ -4764,7 +4792,7 @@ button.careAgendaDay:focus-visible {
 }
 
 .careHero h1 span {
-  background: linear-gradient(105deg, #6ea4ff 10%, #9a78ff 70%);
+  background: linear-gradient(105deg, #ddb788 10%, #ddb788 70%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -4802,13 +4830,13 @@ button.careAgendaDay:focus-visible {
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: linear-gradient(145deg, rgba(16, 24, 39, .85), rgba(10, 16, 30, .72));
+  background: linear-gradient(145deg, rgba(25,37,51,.85), rgba(19,28,39,.72));
   transition: transform .3s, border-color .3s, box-shadow .3s;
 }
 
 .careFeatureCard:hover {
   transform: translateY(-6px);
-  border-color: rgba(105, 103, 255, .3);
+  border-color: rgba(221,183,136,.3);
   box-shadow: 0 22px 60px rgba(0, 0, 0, .2);
 }
 
@@ -4826,8 +4854,8 @@ button.careAgendaDay:focus-visible {
 }
 
 html[data-theme="light"] .careFeatureCard {
-  background: linear-gradient(145deg, #fff, #f5f7fc);
-  box-shadow: 0 14px 45px rgba(31, 41, 55, .055);
+  background: linear-gradient(145deg, #fff, #fbf9f6);
+  box-shadow: 0 14px 45px rgba(38,56,77,.055);
 }
 
 .careSteps {
@@ -4847,7 +4875,7 @@ html[data-theme="light"] .careFeatureCard {
 }
 
 .careSteps .stepNumber {
-  color: #766bff;
+  color: #ddb788;
   font-family: var(--font-geist-mono);
   font-size: .72rem;
   letter-spacing: .12em;
@@ -4944,5 +4972,5 @@ html[data-theme="light"] .careSteps li {
 }
 
 .carePage .button.primary {
-  color: #fff;
+  color: var(--accent-text);
 }
