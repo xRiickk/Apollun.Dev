@@ -62,3 +62,15 @@ test("página /apollun-care renderiza produto, demo e CTA", async () => {
   assert.match(html, /https:\/\/wa\.me\/5511940312713/);
   assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, "um único H1");
 });
+
+test("página /lume renderiza vitrine, CTA do app e um único H1", async () => {
+  const html = await render("/lume");
+
+  assert.match(html, /A Palavra que ilumina o seu dia/);
+  assert.match(html, /SALMO 119:105/);
+  assert.match(html, /https:\/\/lume\.apollundev\.com\//);
+  assert.match(html, /@lumebibliadigital/);
+  assert.match(html, /HENRIQUE &amp; BIANCA/);
+  assert.doesNotMatch(html, /prévia do site, ainda não publicado/);
+  assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, "um único H1");
+});

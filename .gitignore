@@ -49,3 +49,6 @@ next-env.d.ts
 # PNGs do ícone gerados no build (scripts/gerar-icone.mjs)
 /public/apollun-icon.png
 /public/apollun-icon-dark.png
+
+# imagens do LUME geradas no build (scripts/gerar-imagens-lume.mjs)
+/public/lume/*.webp
